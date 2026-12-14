@@ -104,6 +104,9 @@ html[lang=zh-Hant] .code-btn{white-space:nowrap}
 :lang(zh-Hant) .hero h1{font-size:clamp(1.38rem,3.8vw,2.95rem);white-space:nowrap}
 :lang(zh-Hant) .hero h1 br{display:none}
 @media(max-width:640px){:lang(zh-Hant) .hero h1{font-size:clamp(.94rem,4vw,1.3rem)}}
+
+.photo-notes p{margin:0;padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:var(--glass);font-size:.94rem}
+#photo-tips,#trend-studio,#free-guide-link{scroll-margin-top:20px}
 </style>
 </head>
 <body>
@@ -164,6 +167,7 @@ html[lang=zh-Hant] .code-btn{white-space:nowrap}
       </a>
     </div>
   </section>
+  <section class="editorial" id="photo-tips" aria-labelledby="photo-heading"><header class="editorial-head"><h2 id="photo-heading" data-i18n="photoTips">Photography tips</h2></header><div class="stories photo-notes"><p data-i18n="photoTip1">For a tall building, try stepping back before you tilt your phone up. Keeping it closer to level makes vertical lines look straighter.</p><p data-i18n="photoTip2">When a snowy scene looks grey, tap the snow and raise the exposure a little. Stop before the texture disappears.</p></div><a class="store" href="#free-guide-link" data-i18n="photoMore">Try these on the free Vienna walk</a></section>
   <section class="editorial" id="trend-studio" aria-labelledby="trends-heading">
   <header class="editorial-head"><div><h2 id="trends-heading" data-i18n="trendTitle">Trend Studio</h2><p lang="en">tutorials &amp; tools I made for my videos</p></div></header>
     <div class="stories">
@@ -213,9 +217,13 @@ function setLocale(next){
 }
 let defaultLocale='en';
 try{defaultLocale=localStorage.getItem('thechrisxc-language')||'en'}catch{}
-setLocale(defaultLocale);
+const requestedLocale=new URLSearchParams(location.search).get('lang');
+const photoTipsCopy={"en":{"photoTips":"Photography tips","photoTip1":"For a tall building, try stepping back before you tilt your phone up. Keeping it closer to level makes vertical lines look straighter.","photoTip2":"When a snowy scene looks grey, tap the snow and raise the exposure a little. Stop before the texture disappears.","photoMore":"Try these on the free Vienna walk"},"zh-Hant":{"photoTips":"拍照技巧","photoTip1":"拍高樓時，先往後退再抬手機。手機越接近水平，建築的直線就越不容易往中間倒。","photoTip2":"雪景拍起來灰灰的？點一下雪地，把曝光稍微拉高，留得住雪的紋理就好。","photoMore":"下載維也納免費散步指南"}};
+for(const l of Object.keys(photoTipsCopy))Object.assign(translations[l],photoTipsCopy[l]);
+setLocale(requestedLocale==='en'||requestedLocale==='zh-Hant'?requestedLocale:defaultLocale);
 langButton.addEventListener('click',()=>{
   setLocale(locale==='en'?'zh-Hant':'en');
+  if(requestedLocale){const u=new URL(location.href);u.searchParams.set('lang',locale);history.replaceState(null,'',u);}
   try{localStorage.setItem('thechrisxc-language',locale)}catch{}
 });
 const darkPref=window.matchMedia('(prefers-color-scheme: dark)');
