@@ -92,12 +92,16 @@ html[lang=zh-Hant] .code-btn{white-space:nowrap}
  html[lang=zh-Hant] .code-btn{padding-inline:7px;gap:5px}
 }
 .trend-card{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--glass);text-decoration:none}
-.trend-thumb{display:block;width:clamp(76px,24vw,120px);height:auto;aspect-ratio:9/16;object-fit:contain;border-radius:9px;flex:none}.trend-card .story-copy{flex:1}.trend-card:hover{background:var(--hover)}.trend-card strong{font:400 1rem/1.35 var(--serif);overflow-wrap:anywhere}.trend-card small,.trend-arrow{color:var(--muted)}
+.trend-thumb{display:block;width:clamp(76px,24vw,120px);height:auto;aspect-ratio:auto;object-fit:contain;border-radius:9px;flex:none}.trend-card .story-copy{flex:1}.trend-card:hover{background:var(--hover)}.trend-card strong{font:400 1rem/1.35 var(--serif);overflow-wrap:anywhere}.trend-card small,.trend-arrow{color:var(--muted)}
 
 /* Compact Vienna feature; keep action targets unchanged. */
 .hero{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:clamp(18px,4vw,42px);padding:clamp(17px,3.2vw,34px)}
 .hero h1{font-size:clamp(2.15rem,4.55vw,3.65rem)}
 @media(max-width:640px){.hero{grid-template-columns:minmax(0,.57fr) minmax(0,1.43fr);gap:10px 13px;padding:12px}.hero h1{font-size:clamp(1.4rem,5.7vw,1.95rem)}}
+:lang(en) .hero h1{font-size:clamp(1.38rem,3.8vw,2.95rem);white-space:nowrap;letter-spacing:-.04em}
+:lang(en) .hero h1 br{display:none}
+:lang(en) .hero h1 span+br+span::before{content:" "}
+@media(max-width:640px){:lang(en) .hero h1{font-size:clamp(.94rem,4vw,1.3rem)}}
 </style>
 </head>
 <body>
@@ -161,7 +165,7 @@ html[lang=zh-Hant] .code-btn{white-space:nowrap}
   <section class="editorial" id="trend-studio" aria-labelledby="trends-heading">
   <header class="editorial-head"><div><h2 id="trends-heading" data-i18n="trendTitle">Trend Studio</h2><p lang="en">tutorials &amp; tools I made for my videos</p></div></header>
     <div class="stories">
-      <a class="trend-card" href="https://thechrisxc.github.io/gta-trends-tutorial/"><img class="trend-thumb" src="./cj-trend.webp" alt="" width="288" height="512" loading="lazy" decoding="async"><span class="story-copy"><small lang="en">Tutorial</small><strong data-i18n="trendGta">GTA Trends Tutorial</strong><span data-i18n="trendGtaDesc">Recreate the GTA look with your own photos and a copyable prompt.</span><small data-i18n="trendGtaCta">View tutorial</small></span><span class="trend-arrow" aria-hidden="true">↗</span></a>
+      <a class="trend-card" href="https://thechrisxc.github.io/gta-trends-tutorial/"><img class="trend-thumb" src="./cj-tutorial-cover.webp" alt="" width="320" height="495" loading="lazy" decoding="async"><span class="story-copy"><small lang="en">Tutorial</small><strong data-i18n="trendGta">GTA Trends Tutorial</strong><span data-i18n="trendGtaDesc">Recreate the GTA look with your own photos and a copyable prompt.</span><small data-i18n="trendGtaCta">View tutorial</small></span><span class="trend-arrow" aria-hidden="true">↗</span></a>
     </div>
   </section>
 </main>
