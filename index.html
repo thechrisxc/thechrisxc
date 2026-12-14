@@ -93,6 +93,11 @@ html[lang=zh-Hant] .code-btn{white-space:nowrap}
 }
 .trend-card{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--glass);text-decoration:none}
 .trend-thumb{display:block;width:clamp(76px,24vw,120px);height:auto;aspect-ratio:9/16;object-fit:contain;border-radius:9px;flex:none}.trend-card .story-copy{flex:1}.trend-card:hover{background:var(--hover)}.trend-card strong{font:400 1rem/1.35 var(--serif);overflow-wrap:anywhere}.trend-card small,.trend-arrow{color:var(--muted)}
+
+/* Compact Vienna feature; keep action targets unchanged. */
+.hero{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:clamp(18px,4vw,42px);padding:clamp(17px,3.2vw,34px)}
+.hero h1{font-size:clamp(2.15rem,4.55vw,3.65rem)}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,.57fr) minmax(0,1.43fr);gap:10px 13px;padding:12px}.hero h1{font-size:clamp(1.4rem,5.7vw,1.95rem)}}
 </style>
 </head>
 <body>
