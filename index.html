@@ -43,6 +43,7 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:8px 16p
 .tile-klook,.tile-klook:hover{display:block;padding:0;background:var(--glass)}
 .klook-shop{display:flex;align-items:flex-start;gap:13px;padding:14px 16px;text-decoration:none;border-radius:15px 15px 0 0}
 .klook-shop:hover{background:var(--hover)}
+.klook-shop small.klook-disclosure{margin-top:5px;font-size:.78rem;line-height:1.35}
 .klook-code{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:0 16px 12px 52px}
 .code-btn{display:inline-flex;gap:7px;align-items:center;max-width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:2px 9px;color:var(--ink);font-size:.82rem;text-align:start}
 .code-btn:hover{background:var(--hover)}.code-btn code{font-size:.84rem;font-weight:650;letter-spacing:.025em}.code-btn svg{height:15px;width:15px;margin:0}
@@ -105,8 +106,7 @@ html[lang=zh-Hant] .code-btn{white-space:nowrap}
 :lang(zh-Hant) .hero h1 br{display:none}
 @media(max-width:640px){:lang(zh-Hant) .hero h1{font-size:clamp(.94rem,4vw,1.3rem)}}
 
-.photo-notes p{margin:0;padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:var(--glass);font-size:.94rem}
-#photo-tips,#trend-studio,#free-guide-link{scroll-margin-top:20px}
+#trend-studio,#free-guide-link{scroll-margin-top:20px}
 </style>
 </head>
 <body>
@@ -143,7 +143,7 @@ html[lang=zh-Hant] .code-btn{white-space:nowrap}
   <nav class="resources" aria-label="More from Chris" data-i18n-label="resources">
     <div class="tile tile-klook"><a class="klook-shop" id="klook-shop" href="https://www.klook.com/kreatorshop/thechrisxc/?aid=146795&amp;utm_medium=affiliate-alwayson&amp;utm_source=non-network&amp;utm_campaign=146795" rel="sponsored">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4Z"/><path d="M14 7v2m0 2v2m0 2v2"/></svg>
-      <span><strong data-i18n="klook">Klook Travel Shop</strong><small data-i18n="klookSub">Attraction tickets, day trips, concerts and stays</small></span>
+      <span><strong data-i18n="klook">Klook Travel Shop</strong><small data-i18n="klookSub">Attraction tickets, day trips, concerts and stays</small><small class="klook-disclosure" data-i18n="affiliate">I may earn a commission through the Klook link.</small></span>
     </a>
     <div class="klook-code" id="klook-code" hidden>
       <button type="button" class="code-btn" id="copy-code" data-i18n-label="codeCopy" aria-label="Copy Klook code THECHRISXC">
@@ -167,7 +167,6 @@ html[lang=zh-Hant] .code-btn{white-space:nowrap}
       </a>
     </div>
   </section>
-  <section class="editorial" id="photo-tips" aria-labelledby="photo-heading"><header class="editorial-head"><h2 id="photo-heading" data-i18n="photoTips">Photography tips</h2></header><div class="stories photo-notes"><p data-i18n="photoTip1">For a tall building, try stepping back before you tilt your phone up. Keeping it closer to level makes vertical lines look straighter.</p><p data-i18n="photoTip2">When a snowy scene looks grey, tap the snow and raise the exposure a little. Stop before the texture disappears.</p></div><a class="store" href="#free-guide-link" data-i18n="photoMore">Try these on the free Vienna walk</a></section>
   <section class="editorial" id="trend-studio" aria-labelledby="trends-heading">
   <header class="editorial-head"><div><h2 id="trends-heading" data-i18n="trendTitle">Trend Studio</h2><p lang="en">tutorials &amp; tools I made for my videos</p></div></header>
     <div class="stories">
@@ -176,7 +175,7 @@ html[lang=zh-Hant] .code-btn{white-space:nowrap}
     </div>
   </section>
 </main>
-<footer><span>@thechrisxc</span><span data-i18n="affiliate">I may earn a commission through the Klook link.</span></footer>
+<footer><span>@thechrisxc</span></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -219,8 +218,6 @@ function setLocale(next){
 let defaultLocale='en';
 try{defaultLocale=localStorage.getItem('thechrisxc-language')||'en'}catch{}
 const requestedLocale=new URLSearchParams(location.search).get('lang');
-const photoTipsCopy={"en":{"photoTips":"Photography tips","photoTip1":"For a tall building, try stepping back before you tilt your phone up. Keeping it closer to level makes vertical lines look straighter.","photoTip2":"When a snowy scene looks grey, tap the snow and raise the exposure a little. Stop before the texture disappears.","photoMore":"Try these on the free Vienna walk"},"zh-Hant":{"photoTips":"拍照技巧","photoTip1":"拍高樓時，先往後退再抬手機。手機越接近水平，建築的直線就越不容易往中間倒。","photoTip2":"雪景拍起來灰灰的？點一下雪地，把曝光稍微拉高，留得住雪的紋理就好。","photoMore":"下載維也納免費散步指南"}};
-for(const l of Object.keys(photoTipsCopy))Object.assign(translations[l],photoTipsCopy[l]);
 setLocale(requestedLocale==='en'||requestedLocale==='zh-Hant'?requestedLocale:defaultLocale);
 langButton.addEventListener('click',()=>{
   setLocale(locale==='en'?'zh-Hant':'en');
