@@ -10,10 +10,11 @@
 <div class="group"><div class="title-grid"><div><label class="label" for="year" data-k="title">Centre title</label><input id="year" type="text" maxlength="28" value="2026" autocomplete="off"></div><div><label class="label" for="duration" data-k="duration">Length</label><select id="duration"><option value="5" data-k="fiveSeconds">5 s</option><option value="8">8 s</option><option value="10" selected>10 s</option><option value="12">12 s</option><option value="15">15 s</option></select></div><div><label class="label" for="dark" data-k="dim">Background dim</label><select id="dark"><option value="0">0%</option><option value="0.13" selected>13%</option><option value="0.26">26%</option><option value="0.4">40%</option></select></div></div></div>
 <div class="actions"><button id="export" class="primary" data-k="export">Export video</button></div><div class="formatnote" data-k="privacy">Files stay on your device. Export is silent; MP4 when supported, otherwise WebM.</div></section>
 <section class="card preview"><div class="secondary"><span class="eyebrow" data-k="preview">Live preview</span><span class="formatnote" id="resolution">1080 × 1920</span></div><div class="format-select"><label class="label" for="ratio" data-k="ratio">Aspect ratio</label><select id="ratio"><option value="9:16" data-k="formatPortrait" selected>9:16 · Portrait</option><option value="16:9" data-k="formatLandscape">16:9 · Landscape</option><option value="4:3">4:3</option><option value="1:1">1:1</option></select></div><div class="canvas-wrap" id="frame"><canvas id="canvas" width="1080" height="1920" aria-label="Video preview"></canvas><div class="empty-note" id="emptyNote" data-k="empty">Add your main video to begin.</div></div><div class="bar"><button id="play" data-k="play">Play</button><button id="restart" data-k="restart">Restart</button><input id="seek" type="range" min="0" max="10" value="0" step=".025" aria-label="Preview position"><span id="time" class="formatnote">0.0 / 10 s</span></div><div id="mobilePreviewOptions" hidden><label class="formatnote"><input id="fullPreview" type="checkbox"> <span data-k="fullPreview">Play all clips in preview</span></label><p class="formatnote" id="litePreview" data-k="litePreview">Lightweight preview: surrounding clips appear as stills here and play normally in the export.</p></div><p class="status" id="status" role="status" aria-live="polite"></p><a id="download" class="pick" hidden download><span data-k="download">Download finished video</span></a></section></div></main><footer><a href="https://thechrisxc.com/" data-k="footer">More tools and travel guides · THECHRISXC</a></footer>
+<!-- Uses bundled stand-alone Mediabunny 1.25.0 (MPL-2.0). License: year-media-LICENSE.txt. Source: https://github.com/Vanilagy/mediabunny and https://www.npmjs.com/package/mediabunny/v/1.25.0 -->
 <div id="mediaPool" aria-hidden="true"></div><script>
 const $=id=>document.getElementById(id);
-const i18n={en:{fullPreview:"Play all clips in preview",fiveSeconds:"5 s",litePreview:"Lightweight preview: surrounding clips appear as stills here and play normally in the export.",eyebrow:"Creative tools / Film",lede:"One main video. A whole year unfolding around it. Turn your favourite clips into a travel recap.",trimTip:"Trim your clips in Photos or your editor before adding them. A few seconds per small clip is enough.",main:"1. Main video",choose:"Choose video",mainHelp:"Your background stays full frame. We crop it to fit.",clips:"2. Around the frame · up to 12 videos",add:"Add videos",clear:"Clear",demo:"Try example",title:"Centre title",ratio:"Video format",formatPortrait:"9:16 · Portrait",formatLandscape:"16:9 · Landscape",duration:"Length",dim:"Background dim",export:"Export video",privacy:"Files stay on your device. Export is silent; MP4 when supported, otherwise WebM.",preview:"Live preview",play:"Play",pause:"Pause",restart:"Restart",download:"Download finished video",footer:"More tools and travel guides · THECHRISXC",loading:"Opening videos…",opening:"Opening video…",unsupportedVideo:"This video could not be opened. Try a short MP4 (H.264) saved on your device.",slowVideo:"Video took too long to open. If it’s in iCloud, download it to your device and try again.",emptyFile:"This file is empty. Save or download the video to your device first.",notVideo:"Choose a video, not a photo.",loaded:"Ready to preview",bad:"Some videos could not be opened. Try MP4, MOV or WebM.",limit:"Use up to 12 surrounding memories.",render:"Exporting… Keep this tab open.",done:"Video ready. Download it or save it from your browser.",missing:"Add a main video and at least one surrounding video.",unsupported:"This browser cannot export canvas video. Try a current desktop browser.",error:"Export failed. Try fewer or smaller clips.",confirm:"Replace your current media with the example?",remove:"Remove",up:"Move earlier",down:"Move later",sample:"Example photograph",speed:"Main video speed",normal:"Normal speed",clipHelp:"Keep the original aspect ratio or crop each clip. Portrait and landscape frames mix naturally.",edit:"Crop",original:"Original (no crop)",square:"Square · 1:1",portrait:"Portrait · 9:16",landscape:"Landscape · 16:9",classic:"Classic · 4:3",zoom:"Zoom",horizontal:"Left / right",vertical:"Up / down",resetCrop:"Reset crop",cropNote:"Adjust the framing of this clip.",empty:"Add a main video to begin.",speedHelp:"Short videos loop to fill the selected length."},
-zh:{fullPreview:"預覽時播放所有影片",fiveSeconds:"5 秒",litePreview:"流暢預覽：四周影片會以靜態畫面預覽，匯出時仍會正常播放。",eyebrow:"創作工具 / 影片",lede:"把一整年的回憶放進同一個畫面。用自己的影片，做出直式或橫式回顧。",trimTip:"先在相簿或剪輯 App 把影片剪到只剩想用的片段，再加進來。四周的小影片各留幾秒就夠。",main:"1. 主影片",choose:"選擇影片",mainHelp:"主畫面會滿版顯示，並依比例裁切。",clips:"2. 四周回憶（最多 12 段影片）",add:"加入影片",clear:"清除",demo:"載入範例",title:"中央文字",ratio:"影片比例",formatPortrait:"9:16 · 直式",formatLandscape:"16:9 · 橫式",duration:"影片長度",dim:"背景暗度",export:"匯出影片",privacy:"素材只留在你的裝置，不會上傳。匯出的影片不含聲音；支援 MP4 的瀏覽器會輸出 MP4，否則為 WebM。",preview:"即時預覽",play:"播放",pause:"暫停",restart:"重播",download:"下載已完成的影片",footer:"更多工具與旅遊指南 · THECHRISXC",loading:"正在讀取影片…",opening:"正在讀取影片…",unsupportedVideo:"這段影片讀不到。可以先試一段存在手機裡的 MP4（H.264）。",slowVideo:"影片讀取逾時。如果影片在 iCloud，先下載到手機再試一次。",emptyFile:"這個檔案沒有內容，請先把影片下載或儲存到手機。",notVideo:"請選影片，不是照片。",loaded:"可開始預覽",bad:"部分影片無法開啟，請試 MP4、MOV 或 WebM。",limit:"最多可加入 12 個四周素材。",render:"正在匯出…請保持此頁開啟。",done:"影片已完成，可以下載或儲存。",missing:"請加入主影片，以及至少一段四周影片。",unsupported:"此瀏覽器無法匯出影片，請試用新版桌機瀏覽器。",error:"匯出失敗，請減少影片素材或使用較小的檔案。",confirm:"要將現有素材替換成範例嗎？",remove:"移除",up:"往前移",down:"往後移",sample:"範例照片",speed:"主影片速度",normal:"恢復正常速度",clipHelp:"每段可保留原始比例或個別裁切，直式、橫式影片可混搭。",edit:"裁切",original:"原始比例（不裁切）",square:"正方形 · 1:1",portrait:"直式 · 9:16",landscape:"橫式 · 16:9",classic:"經典 · 4:3",zoom:"縮放",horizontal:"左右位置",vertical:"上下位置",resetCrop:"重設裁切",cropNote:"調整這段影片的取景。",empty:"加入主影片即可開始。",speedHelp:"較短的影片會重複播放至設定長度。"}};
+const i18n={en:{preparingFrames:"Preparing your clips…",encodingFrames:"Rendering frames…",offlineUnavailable:"This browser couldn’t render a smooth MP4 from these clips. Try opening the editor in Safari or Chrome, or convert the clips to H.264 MP4 and try again.",posterPending:"Preparing clip preview…",posterUnavailable:"Clip preview unavailable",fullPreview:"Play all clips in preview",fiveSeconds:"5 s",litePreview:"Lightweight preview: surrounding clips appear as stills here and play normally in the export.",eyebrow:"Creative tools / Film",lede:"One main video. A whole year unfolding around it. Turn your favourite clips into a travel recap.",trimTip:"Trim your clips in Photos or your editor before adding them. A few seconds per small clip is enough.",main:"1. Main video",choose:"Choose video",mainHelp:"Your background stays full frame. We crop it to fit.",clips:"2. Around the frame · up to 12 videos",add:"Add videos",clear:"Clear",demo:"Try example",title:"Centre title",ratio:"Video format",formatPortrait:"9:16 · Portrait",formatLandscape:"16:9 · Landscape",duration:"Length",dim:"Background dim",export:"Export video",privacy:"Files stay on your device. Export is silent; MP4 when supported, otherwise WebM.",preview:"Live preview",play:"Play",pause:"Pause",restart:"Restart",download:"Download finished video",footer:"More tools and travel guides · THECHRISXC",loading:"Opening videos…",opening:"Opening video…",unsupportedVideo:"This video could not be opened. Try a short MP4 (H.264) saved on your device.",slowVideo:"Video took too long to open. If it’s in iCloud, download it to your device and try again.",emptyFile:"This file is empty. Save or download the video to your device first.",notVideo:"Choose a video, not a photo.",loaded:"Ready to preview",bad:"Some videos could not be opened. Try MP4, MOV or WebM.",limit:"Use up to 12 surrounding memories.",render:"Exporting… Keep this tab open.",done:"Video ready. Download it or save it from your browser.",missing:"Add a main video and at least one surrounding video.",unsupported:"This browser cannot export canvas video. Try a current desktop browser.",error:"Export failed. Try fewer or smaller clips.",confirm:"Replace your current media with the example?",remove:"Remove",up:"Move earlier",down:"Move later",sample:"Example photograph",speed:"Main video speed",normal:"Normal speed",clipHelp:"Keep the original aspect ratio or crop each clip. Portrait and landscape frames mix naturally.",edit:"Crop",original:"Original (no crop)",square:"Square · 1:1",portrait:"Portrait · 9:16",landscape:"Landscape · 16:9",classic:"Classic · 4:3",zoom:"Zoom",horizontal:"Left / right",vertical:"Up / down",resetCrop:"Reset crop",cropNote:"Adjust the framing of this clip.",empty:"Add a main video to begin.",speedHelp:"Short videos loop to fill the selected length."},
+zh:{preparingFrames:"正在讀取各段影片…",encodingFrames:"正在逐格匯出…",offlineUnavailable:"這個瀏覽器無法把這些片段匯出成流暢的 MP4。請試試用 Safari 或 Chrome 開啟，或先把片段轉成 H.264 MP4 再匯入。",posterPending:"正在準備影片預覽…",posterUnavailable:"此影片暫時沒有預覽",fullPreview:"預覽時播放所有影片",fiveSeconds:"5 秒",litePreview:"流暢預覽：四周影片會以靜態畫面預覽，匯出時仍會正常播放。",eyebrow:"創作工具 / 影片",lede:"把一整年的回憶放進同一個畫面。用自己的影片，做出直式或橫式回顧。",trimTip:"先在相簿或剪輯 App 把影片剪到只剩想用的片段，再加進來。四周的小影片各留幾秒就夠。",main:"1. 主影片",choose:"選擇影片",mainHelp:"主畫面會滿版顯示，並依比例裁切。",clips:"2. 四周回憶（最多 12 段影片）",add:"加入影片",clear:"清除",demo:"載入範例",title:"中央文字",ratio:"影片比例",formatPortrait:"9:16 · 直式",formatLandscape:"16:9 · 橫式",duration:"影片長度",dim:"背景暗度",export:"匯出影片",privacy:"素材只留在你的裝置，不會上傳。匯出的影片不含聲音；支援 MP4 的瀏覽器會輸出 MP4，否則為 WebM。",preview:"即時預覽",play:"播放",pause:"暫停",restart:"重播",download:"下載已完成的影片",footer:"更多工具與旅遊指南 · THECHRISXC",loading:"正在讀取影片…",opening:"正在讀取影片…",unsupportedVideo:"這段影片讀不到。可以先試一段存在手機裡的 MP4（H.264）。",slowVideo:"影片讀取逾時。如果影片在 iCloud，先下載到手機再試一次。",emptyFile:"這個檔案沒有內容，請先把影片下載或儲存到手機。",notVideo:"請選影片，不是照片。",loaded:"可開始預覽",bad:"部分影片無法開啟，請試 MP4、MOV 或 WebM。",limit:"最多可加入 12 個四周素材。",render:"正在匯出…請保持此頁開啟。",done:"影片已完成，可以下載或儲存。",missing:"請加入主影片，以及至少一段四周影片。",unsupported:"此瀏覽器無法匯出影片，請試用新版桌機瀏覽器。",error:"匯出失敗，請減少影片素材或使用較小的檔案。",confirm:"要將現有素材替換成範例嗎？",remove:"移除",up:"往前移",down:"往後移",sample:"範例照片",speed:"主影片速度",normal:"恢復正常速度",clipHelp:"每段可保留原始比例或個別裁切，直式、橫式影片可混搭。",edit:"裁切",original:"原始比例（不裁切）",square:"正方形 · 1:1",portrait:"直式 · 9:16",landscape:"橫式 · 16:9",classic:"經典 · 4:3",zoom:"縮放",horizontal:"左右位置",vertical:"上下位置",resetCrop:"重設裁切",cropNote:"調整這段影片的取景。",empty:"加入主影片即可開始。",speedHelp:"較短的影片會重複播放至設定長度。"}};
 let lang=navigator.language.startsWith("zh")?"zh":"en";
 let bg=null,tiles=[],playing=false,exporting=false,loadingCount=0,pos=0,start=0,last=0,raf=0,downloadURL=null,statusKey=null,statusError=false,speedSeekTimer=0,readyPaint=0,lastHud=-1;
 const C=$("canvas"),ctx=C.getContext("2d",{alpha:false});
@@ -27,7 +28,7 @@ function fromFile(f){
  if(!f.size)return Promise.reject(Error("emptyFile"));
  if(!f.type.startsWith("video/")&&!/\.(mp4|mov|webm|m4v|qt|mpe?g|3gp)$/i.test(f.name))return Promise.reject(Error("notVideo"));
  const el=document.createElement("video"),url=URL.createObjectURL(f);
- const m={el,url,name:f.name,video:true,owned:true,crop:"original",zoom:1,cx:.5,cy:.5,expanded:false};
+ const m={el,url,file:f,name:f.name,video:true,owned:true,crop:"original",zoom:1,cx:.5,cy:.5,expanded:false};
  el.muted=true;el.defaultMuted=true;el.playsInline=true;el.setAttribute("playsinline","");el.setAttribute("webkit-playsinline","");el.loop=true;el.preload="auto";$("mediaPool").append(el);
  return new Promise((ok,no)=>{
   const timer=setTimeout(()=>fail("slowVideo"),30000);
@@ -37,7 +38,7 @@ function fromFile(f){
    if(!el.videoWidth||!el.videoHeight||!Number.isFinite(el.duration)||el.duration<=0){fail("unsupportedVideo");return}
    clearTimeout(timer);
    el.onerror=()=>{const id=bg===m?"mainState":tiles.includes(m)?"clipsState":null;if(id)fileMsg(id,"unsupportedVideo",true)};
-   const repaint=()=>{if(tiles.includes(m))previewStill(m);if((bg===m||tiles.includes(m))&&!exporting&&!playing&&!readyPaint)readyPaint=requestAnimationFrame(()=>{readyPaint=0;if(!playing&&!exporting){list();draw(pos)}})};el.onloadeddata=repaint;el.onseeked=repaint;
+   const repaint=()=>{if(tiles.includes(m)&&!exporting)previewStill(m);if((bg===m||tiles.includes(m))&&!exporting&&!playing&&!readyPaint)readyPaint=requestAnimationFrame(()=>{readyPaint=0;if(!playing&&!exporting){list();draw(pos)}})};el.onloadeddata=repaint;el.onseeked=repaint;
    ok(m);
   };
   el.src=url;el.load();
@@ -53,9 +54,9 @@ const reset=document.createElement("button");reset.type="button";reset.className
 
 function swap(i,j){if(j<0||j>=tiles.length)return;invalidate();[tiles[i],tiles[j]]=[tiles[j],tiles[i]];list();draw(pos);}
 $("mainFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;pause();loadingCount++;list();fileMsg("mainState","opening");msg("loading");try{const m=await fromFile(f);invalidate();release(bg);bg=m;pos=0;updateSpeed();draw(0);fileMsg("mainState",null);msg("loaded")}catch(err){const key=i18n[lang][err.message]?err.message:"unsupportedVideo";fileMsg("mainState",key,true);msg(key,true)}finally{loadingCount--;list();e.target.value=""}};
-$("clips").onchange=async e=>{const files=Array.from(e.target.files),limit=12-tiles.length;if(!files.length)return;pause();invalidate();loadingCount++;list();fileMsg("clipsState","loading");msg("loading");let firstError=null;try{for(const f of files.slice(0,limit)){try{tiles.push(await fromFile(f))}catch(err){firstError??=i18n[lang][err.message]?err.message:"unsupportedVideo"}}draw(pos);const key=firstError||(files.length>limit?"limit":null);fileMsg("clipsState",key,!!firstError);msg(key||"loaded",!!firstError)}finally{loadingCount--;list();e.target.value=""}};
+$("clips").onchange=async e=>{const files=Array.from(e.target.files),limit=12-tiles.length;if(!files.length)return;pause();invalidate();loadingCount++;list();fileMsg("clipsState","loading");msg("loading");let firstError=null;try{for(const f of files.slice(0,limit)){try{const m=await fromFile(f);tiles.push(m);previewStill(m)}catch(err){firstError??=i18n[lang][err.message]?err.message:"unsupportedVideo"}}draw(pos);preparePreviewPosters();const key=firstError||(files.length>limit?"limit":null);fileMsg("clipsState",key,!!firstError);msg(key||"loaded",!!firstError)}finally{loadingCount--;list();e.target.value=""}};
 $("clear").onclick=()=>{pause();invalidate();tiles.forEach(release);tiles=[];fileMsg("clipsState",null);list();draw(pos)};
-function cover(m,x,y,w,h){if(!m||m.el.readyState<2)return;let el=m.el,iw=m.video?el.videoWidth:el.naturalWidth,ih=m.video?el.videoHeight:el.naturalHeight;if(!iw||!ih)return;let q=Math.max(w/iw,h/ih),sw=w/q,sh=h/q;ctx.drawImage(el,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,w,h)}
+function cover(m,x,y,w,h,source=null,paint=ctx){if(!m||(!source&&m.el.readyState<2))return;const el=source||m.el,iw=source?el.width:(m.video?el.videoWidth:el.naturalWidth),ih=source?el.height:(m.video?el.videoHeight:el.naturalHeight);if(!iw||!ih)return;let q=Math.max(w/iw,h/ih),sw=w/q,sh=h/q;paint.drawImage(el,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,w,h)}
 const wide=[[.15,.22,.23,.25],[.35,.13,.19,.19],[.59,.16,.27,.25],[.85,.22,.22,.27],[.88,.43,.20,.22],[.83,.64,.24,.25],[.75,.85,.25,.24],[.50,.90,.19,.18],[.32,.82,.22,.23],[.16,.65,.24,.23],[.09,.43,.17,.22],[.57,.79,.15,.13]];
 const tall=[[.21,.17,.29,.175],[.51,.115,.30,.15],[.81,.18,.29,.175],[.83,.38,.30,.165],[.84,.63,.29,.18],[.78,.85,.31,.16],[.48,.89,.28,.155],[.20,.83,.31,.17],[.15,.62,.27,.15],[.16,.38,.28,.18],[.46,.29,.24,.125],[.52,.72,.24,.12]];
 const priority=[0,5,2,7,3,8,1,6,9,4,10,11];
@@ -68,23 +69,77 @@ function previewStill(m){
  c.width=Math.max(1,Math.round(iw*sc));c.height=Math.max(1,Math.round(ih*sc));
  try{c.getContext("2d",{alpha:false}).drawImage(el,0,0,c.width,c.height);m.still=c;return c}catch{return null}
 }
-function draw(t,updateHud=true){let w=C.width,h=C.height,prog=Math.min(1,t/T()),cx=w/2,cy=h/2;ctx.fillStyle="#191a17";ctx.fillRect(0,0,w,h);cover(bg,0,0,w,h);ctx.fillStyle="rgba(0,0,0,"+$("dark").value+")";ctx.fillRect(0,0,w,h);let s=slots(tiles.length),arrive=ease((prog-.08)/.20),spread=.90+ease((prog-.28)/.54)*.24,exit=ease((prog-.79)/.19);
+let posterQueueRunning=false;
+function waitForPreviewPoster(m){
+ const v=m.el;
+ return new Promise(resolve=>{
+  let timer,done=false;
+  const cleanup=()=>{if(done)return;done=true;clearTimeout(timer);for(const e of ["loadeddata","seeked","canplay","error"])v.removeEventListener(e,check);resolve()};
+  const check=e=>{if(exporting||!tiles.includes(m)||e?.type==="error"||previewStill(m))cleanup()};
+  for(const e of ["loadeddata","seeked","canplay","error"])v.addEventListener(e,check);
+  timer=setTimeout(cleanup,850);
+  if(!exporting&&!playing&&tiles.includes(m))try{
+   const t=Math.min(.12,v.duration*.25);
+   if(Number.isFinite(t)&&t>0)v.currentTime=Math.abs(v.currentTime-t)<.001?t/2:t;
+  }catch{}
+  check();
+ });
+}
+async function preparePreviewPosters(){
+ if(posterQueueRunning||exporting||playing||!liteMode())return;
+ posterQueueRunning=true;
+ try{
+  for(const m of [...tiles]){
+   if(exporting||playing||!liteMode())break;
+   if(!tiles.includes(m)||previewStill(m)||m.posterTried)continue;
+   m.posterTried=true;m.posterBusy=true;
+   await waitForPreviewPoster(m);
+   if(!m.still&&!exporting&&!playing&&window.VideoDecoder){
+    let source;
+    try{
+     const lib=await getMediaEngine();
+     if(!exporting&&!playing&&tiles.includes(m)){
+      source=await mediaInput(lib,m);
+      const opts=source.track.displayWidth>=source.track.displayHeight?{width:240}:{height:240};
+      const found=await new lib.CanvasSink(source.track,{...opts,alpha:false}).getCanvas(source.first+Math.min(.10,source.span/3));
+      if(found&&tiles.includes(m)&&!m.still){
+       const c=document.createElement("canvas");c.width=found.canvas.width;c.height=found.canvas.height;
+       c.getContext("2d",{alpha:false}).drawImage(found.canvas,0,0);m.still=c;
+      }
+     }
+    }catch{}finally{source?.input.dispose()}
+   }
+   m.posterBusy=false;
+   if(!m.still&&(playing||exporting))m.posterTried=false;
+   if(!exporting&&!playing&&tiles.includes(m))draw(pos);
+  }
+ }finally{
+  posterQueueRunning=false;
+  if(!exporting&&!playing&&liteMode()&&tiles.some(m=>!m.still&&!m.posterTried))queueMicrotask(preparePreviewPosters);
+ }
+}
+function drawPreviewPlaceholder(m,x,y,w,h){
+ ctx.fillStyle="#3c3a32";ctx.fillRect(x,y,w,h);
+ ctx.strokeStyle="#efd5a0";ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,Math.max(0,w-1),Math.max(0,h-1));
+ if(w>=42&&h>=25){ctx.fillStyle="#f0ede5";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="10px system-ui, sans-serif";ctx.fillText(i18n[lang][m.posterTried&&!m.posterBusy?"posterUnavailable":"posterPending"],x+w/2,y+h/2,w-8)}
+}
+function draw(t,updateHud=true,frames=null){const canvas=frames?.canvas||C,ctx=frames?.context||canvas.getContext("2d");let w=canvas.width,h=canvas.height,prog=Math.min(1,t/T()),cx=w/2,cy=h/2;ctx.fillStyle="#191a17";ctx.fillRect(0,0,w,h);cover(bg,0,0,w,h,frames?.main,ctx);ctx.fillStyle="rgba(0,0,0,"+$("dark").value+")";ctx.fillRect(0,0,w,h);let s=slots(tiles.length),arrive=ease((prog-.08)/.20),spread=.90+ease((prog-.28)/.54)*.24,exit=ease((prog-.79)/.19);
 s.forEach((v,i)=>{let local=ease((prog-.05-(i%5)*.032)/.16),x=(v[0]-.5)*spread,y=(v[1]-.5)*spread,r=1.0+exit*2.5;
 let sc=(.25+.75*local)*(.84+.16*arrive)*(1+.11*ease((prog-.31)/.36));let pw=w*v[2]*sc,ph=h*v[3]*sc;let ratio=ratioFor(tiles[i]);if(pw/ph>ratio)pw=ph*ratio;else ph=pw/ratio;
-let xx=cx+x*w*(.36+.64*arrive)*r,yy=cy+y*h*(.36+.64*arrive)*r;ctx.save();ctx.globalAlpha=local*(1-ease((prog-.93)/.07));const m=tiles[i];const a=cropRect(m,pw,ph);const source=!exporting&&liteMode()?previewStill(m):m.el;if(source&&(source!==m.el||m.el.readyState>=2)&&m.el.videoWidth&&m.el.videoHeight){const crop=source===m.el?a:a.map((v,i)=>v*(i%2?source.height/m.el.videoHeight:source.width/m.el.videoWidth));ctx.drawImage(source,...crop,xx-pw/2,yy-ph/2,pw,ph)}ctx.restore()});
+let xx=cx+x*w*(.36+.64*arrive)*r,yy=cy+y*h*(.36+.64*arrive)*r;ctx.save();ctx.globalAlpha=local*(1-ease((prog-.93)/.07));const m=tiles[i];const a=cropRect(m,pw,ph);const light=!exporting&&liteMode(),source=frames?frames.tiles[i]:(light?previewStill(m):m.el);let painted=false;if(source&&(source!==m.el||m.el.readyState>=2)&&m.el.videoWidth&&m.el.videoHeight){const crop=source===m.el?a:a.map((v,i)=>v*(i%2?source.height/m.el.videoHeight:source.width/m.el.videoWidth));try{ctx.drawImage(source,...crop,xx-pw/2,yy-ph/2,pw,ph);painted=true}catch{}}if(light&&!painted)drawPreviewPlaceholder(m,xx-pw/2,yy-ph/2,pw,ph);ctx.restore()});
 let text=$("year").value.trim();if(text&&bg){let size=Math.round(Math.min(w,h)*.105);ctx.font="800 "+size+"px system-ui, sans-serif";while(ctx.measureText(text).width>w*.76&&size>24){size-=2;ctx.font="800 "+size+"px system-ui, sans-serif"}ctx.fillStyle="#fff";ctx.shadowColor="rgba(0,0,0,.32)";ctx.shadowBlur=12;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text,cx,cy);ctx.shadowBlur=0}
 if(updateHud){const time=t.toFixed(1)+" / "+T()+" s";if($("time").textContent!==time)$("time").textContent=time;$("seek").value=t}}
 function seekOne(m,t){if(!m?.video||!Number.isFinite(m.el.duration)||m.el.duration<=0)return;const seekTo=(t*(m===bg?mainRate():1))%m.el.duration;if(Math.abs(m.el.currentTime-seekTo)>.035)try{m.el.currentTime=seekTo}catch{}}function syncSeek(t,preview=false){for(const m of preview&&liteMode()?[bg]:[bg,...tiles])seekOne(m,t)}
 function playMedia(preview=false){(preview&&liteMode()?[bg]:[bg,...tiles]).filter(Boolean).forEach(m=>{if(m.video){m.el.playbackRate=m===bg?mainRate():1;m.el.play().catch(()=>{})}})}
 function pauseMedia(){[bg,...tiles].filter(Boolean).forEach(m=>{if(m.video)m.el.pause()})}
-function pause(){playing=false;cancelAnimationFrame(raf);pauseMedia();$("play").textContent=i18n[lang].play}
+function pause(){playing=false;cancelAnimationFrame(raf);pauseMedia();$("play").textContent=i18n[lang].play;queueMicrotask(preparePreviewPosters)}
 function loop(t){if(!playing)return;pos=Math.min(T(),(t-start)/1000);if(pos>=T()||t-last>=1000/(liteMode()?24:30)-1){const hud=pos>=T()||t-lastHud>=90;draw(pos,hud);last=t;if(hud)lastHud=t}if(pos>=T()){pause();return}raf=requestAnimationFrame(loop)}
 function play(){if(exporting||!bg)return; if(playing){pause();return}if(pos>=T())pos=0;syncSeek(pos,true);playMedia(true);playing=true;last=lastHud=-Infinity;start=performance.now()-pos*1000;$("play").textContent=i18n[lang].pause;raf=requestAnimationFrame(loop)}
 $("play").onclick=play;$("restart").onclick=()=>{pause();pos=0;syncSeek(0,true);draw(0);play()};$("seek").oninput=()=>{pause();pos=+$("seek").value;syncSeek(pos,true);draw(pos);};
 
 const previewOnPhone=matchMedia("(max-width: 650px), (pointer: coarse)");
 const liteMode=()=>previewOnPhone.matches&&!$("fullPreview").checked;
-$("fullPreview").onchange=()=>{if(exporting)return;pause();if(!liteMode())syncSeek(pos,true);resizeSurface();draw(pos)};
+$("fullPreview").onchange=()=>{if(exporting)return;pause();if(!liteMode())syncSeek(pos,true);resizeSurface();draw(pos);preparePreviewPosters()};
 const outSize=()=>({"4:3":[1440,1080],"9:16":[1080,1920],"16:9":[1920,1080],"1:1":[1080,1080]})[$("ratio").value];
 function resizeSurface(real=false){
  const [w,h]=outSize(), scale=real?1:Math.min(1,(previewOnPhone.matches?512:960)/Math.max(w,h));
@@ -99,7 +154,114 @@ previewOnPhone.addEventListener?.("change",()=>{if(!exporting){pause();resizeSur
 
 $("ratio").onchange=()=>{invalidate();size()};$("duration").onchange=()=>{invalidate();pause();$("seek").max=T();pos=0;syncSeek(0,true);draw(0)};$("year").oninput=$("dark").onchange=()=>{invalidate();draw(pos)};
 function controls(disabled){for(const e of document.querySelectorAll("input,select,button"))e.disabled=disabled;list()}
-$("export").onclick=async()=>{if(!bg||!tiles.length){msg("missing",true);return}if(!C.captureStream||!window.MediaRecorder){msg("unsupported",true);return}pause();let candidates=["video/mp4;codecs=avc1.42001f","video/mp4","video/webm;codecs=vp8","video/webm"];let type=candidates.find(v=>MediaRecorder.isTypeSupported(v));if(!type){msg("unsupported",true);return}let stream,rec;exporting=true;controls(true);$("download").hidden=true;msg("render");try{resizeSurface(true);stream=C.captureStream(30);let chunks=[];rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:8000000});const end=new Promise((ok,no)=>{rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>ok(new Blob(chunks,{type:rec.mimeType||type}));rec.onerror=e=>no(Error("recorder"))});pos=0;syncSeek(0);draw(0);rec.start(200);playMedia();let begin=performance.now(),paintAt=-Infinity,progressAt=-Infinity;await new Promise(ok=>{const frame=now=>{pos=Math.min(T(),(now-begin)/1000);const endFrame=pos>=T(),hud=endFrame||now-progressAt>=120;if(endFrame||now-paintAt>=1000/30-1){draw(pos,hud);paintAt=now}if(hud){$("status").textContent=i18n[lang].render+" "+Math.floor(pos/T()*100)+"%";progressAt=now}if(!endFrame)requestAnimationFrame(frame);else ok()};requestAnimationFrame(frame)});pauseMedia();rec.stop();const b=await end;if(!b.size)throw Error("empty");if(downloadURL)URL.revokeObjectURL(downloadURL);downloadURL=URL.createObjectURL(b);let ext=b.type.includes("mp4")?"mp4":"webm";$("download").href=downloadURL;$("download").download="year-in-frame-"+($("year").value.trim().replace(/[^a-zA-Z0-9_-]+/g,"-")||"recap")+"."+ext;$("download").hidden=false;msg("done");$("download").click()}catch(e){if(rec&&rec.state!=="inactive")rec.stop();msg("error",true)}finally{stream?.getTracks().forEach(t=>t.stop());exporting=false;controls(false);pauseMedia();resizeSurface();draw(pos)}};
+async function liveFallback(){if(!bg||!tiles.length){msg("missing",true);return}if(!C.captureStream||!window.MediaRecorder){msg("unsupported",true);return}pause();let candidates=["video/mp4;codecs=avc1.42001f","video/mp4","video/webm;codecs=vp8","video/webm"];let type=candidates.find(v=>MediaRecorder.isTypeSupported(v));if(!type){msg("unsupported",true);return}let stream,rec;exporting=true;controls(true);$("download").hidden=true;msg("render");try{resizeSurface(true);stream=C.captureStream(30);let chunks=[];rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:8000000});const end=new Promise((ok,no)=>{rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>ok(new Blob(chunks,{type:rec.mimeType||type}));rec.onerror=e=>no(Error("recorder"))});pos=0;syncSeek(0);draw(0);rec.start(200);playMedia();let begin=performance.now(),paintAt=-Infinity,progressAt=-Infinity;await new Promise(ok=>{const frame=now=>{pos=Math.min(T(),(now-begin)/1000);const endFrame=pos>=T(),hud=endFrame||now-progressAt>=120;if(endFrame||now-paintAt>=1000/30-1){draw(pos,hud);paintAt=now}if(hud){$("status").textContent=i18n[lang].render+" "+Math.floor(pos/T()*100)+"%";progressAt=now}if(!endFrame)requestAnimationFrame(frame);else ok()};requestAnimationFrame(frame)});pauseMedia();rec.stop();const b=await end;showFile(b)}catch(e){if(rec&&rec.state!=="inactive")rec.stop();msg("error",true)}finally{stream?.getTracks().forEach(t=>t.stop());exporting=false;controls(false);pauseMedia();resizeSurface();draw(pos)}};
+let mediaEngine;
+const getMediaEngine=()=>mediaEngine??=import("./year-media-1.25.0.min.mjs");
+function showFile(blob){
+ if(!blob?.size)throw Error("empty");
+ if(downloadURL)URL.revokeObjectURL(downloadURL);
+ downloadURL=URL.createObjectURL(blob);
+ const a=$("download");
+ a.href=downloadURL;
+ a.download="year-in-frame-"+($("year").value.trim().replace(/[^a-zA-Z0-9_-]+/g,"-")||"recap")+(blob.type.includes("mp4")?".mp4":".webm");
+ a.hidden=false;msg("done");
+}
+function meter(key,n){$("status").textContent=i18n[lang][key]+" "+Math.floor(n*100)+"%"}
+async function mediaInput(lib,m){
+ const input=new lib.Input({formats:lib.ALL_FORMATS,source:new lib.BlobSource(m.file,{maxCacheSize:2*1024*1024})});
+ try{
+  const track=await input.getPrimaryVideoTrack();
+  if(!track||!await track.canDecode())throw Error("sourceCodec");
+  const first=await track.getFirstTimestamp(), end=await track.computeDuration();
+  const span=end-first;
+  if(!Number.isFinite(first)||!Number.isFinite(span)||span<=0)throw Error("sourceCodec");
+  return {input,track,first,span};
+ }catch(e){input.dispose();throw e}
+}
+const jpg=canvas=>new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error("thumbnail")),"image/jpeg",.87));
+async function cacheTile(lib,m,seconds){
+ const src=await mediaInput(lib,m);
+ try{
+  const {first,span,track}=src;
+  const n=Math.max(1,Math.ceil(Math.min(seconds,span)*15));
+  const query=Array.from({length:n},(_,i)=>first+Math.min(i/15,Math.max(0,span-.001)));
+  let dims=track.displayWidth>=track.displayHeight?{width:360}:{height:360};
+  const it=new lib.CanvasSink(track,{...dims,alpha:false,poolSize:2}).canvasesAtTimestamps(query), frames=[];
+  try{
+   for await (const f of it){
+    if(!f&&!frames.length)throw Error("firstFrame");
+    frames.push(f?await jpg(f.canvas):frames.at(-1));
+   }
+  }finally{await it.return()}
+  if(!frames.length)throw Error("firstFrame");
+  return {frames,span,idx:-1,bitmap:null};
+ }finally{src.input.dispose()}
+}
+async function fixedExport(lib,w,h){
+ const frameRate=30, dt=1/frameRate, count=Math.round(T()*frameRate);
+ const stage=document.createElement("canvas");stage.width=w;stage.height=h;
+ const paint=stage.getContext("2d",{alpha:false});
+ const quality=6_000_000;
+ let main,it,output;const cached=[];
+ try{
+  const target=new lib.BufferTarget();
+  output=new lib.Output({format:new lib.Mp4OutputFormat({fastStart:"in-memory"}),target});
+  const source=new lib.CanvasSource(stage,{codec:"avc",bitrate:quality,latencyMode:"quality",keyFrameInterval:1});
+  output.addVideoTrack(source,{frameRate});
+  // One source decoder at a time: mobile hardware doesn't need to decode every clip concurrently.
+  for(let i=0;i<tiles.length;i++){
+   meter("preparingFrames",i/tiles.length);
+   cached.push(await cacheTile(lib,tiles[i],T()));
+  }
+  main=await mediaInput(lib,bg);
+  const ts=Array.from({length:count},(_,i)=>main.first+(i*dt*mainRate())%main.span);
+  const md=main.track.displayWidth>=main.track.displayHeight?{width:Math.max(w,h)}:{height:Math.max(w,h)};
+  it=new lib.CanvasSink(main.track,{...md,alpha:false,poolSize:2}).canvasesAtTimestamps(ts);
+  await output.start();
+  let lastMain; 
+  for(let i=0;i<count;i++){
+   const f=await it.next();
+   if(f.done||(!f.value&&!lastMain))throw Error("firstFrame");
+   if(f.value)lastMain=f.value.canvas;
+   const t=i*dt;
+   const local=Math.min(1,t/T());
+   const useTiles=local>.05&&local<1;
+   if(useTiles)for(const m of cached){
+    const j=Math.min(m.frames.length-1,Math.floor(((t%m.span)+1e-8)*15));
+    if(j!==m.idx){m.bitmap?.close();m.bitmap=await createImageBitmap(m.frames[j]);m.idx=j}
+   }
+   draw(t,false,{canvas:stage,context:paint,main:lastMain,tiles:cached.map(m=>m.bitmap)});
+   await source.add(t,dt,{keyFrame:i%frameRate===0});
+   if(i%4===0)meter("encodingFrames",(i+1)/count);
+  }
+  await output.finalize();
+  return new Blob([target.buffer],{type:"video/mp4"});
+ }catch(e){try{if(output&&output.state!=="finalized")await output.cancel()}catch{}throw e}
+ finally{for(const m of cached)m.bitmap?.close();try{await it?.return()}finally{main?.input.dispose();stage.width=1;stage.height=1}}
+}
+function importError(){msg("offlineUnavailable",true)}
+
+$("export").onclick=async()=>{
+ if(!bg||!tiles.length){msg("missing",true);return}
+ pause();invalidate();exporting=true;controls(true);msg("preparingFrames");
+ let fallback=false;
+ try{
+  if(!window.VideoEncoder||!window.VideoDecoder||!window.VideoFrame||!window.createImageBitmap){
+   if(previewOnPhone.matches)throw Error("notSupported");
+   fallback=true;return;
+  }
+  const lib=await getMediaEngine(),[w,h]=outSize();
+  if(!await lib.canEncodeVideo("avc",{width:w,height:h,bitrate:6_000_000})){
+   if(previewOnPhone.matches)throw Error("notSupported");
+   fallback=true;return;
+  }
+  const b=await fixedExport(lib,w,h);
+  showFile(b);
+ }catch(e){console.warn("Year in Frame fixed export",e);importError()}
+ finally{exporting=false;controls(false);pauseMedia();if(fallback)await liveFallback();else{resizeSurface();draw(pos)}}
+};
 localize();size();updateSpeed();msg("empty");
+
 </script></body></html>
+
 
