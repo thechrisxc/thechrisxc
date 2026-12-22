@@ -562,7 +562,7 @@ footer a:hover{color:var(--gold)}
 
 <header>
   <div class="header-inner">
-    <a class="wordmark" href="https://thechrisxc.com/"><span>THE</span>CHRISXC</a>
+    <a class="wordmark" id="home-link" href="https://thechrisxc.com/?lang=en"><span>THE</span>CHRISXC</a>
     <nav class="lang" aria-label="Language">
       <button type="button" id="en" aria-pressed="true">EN</button>
       <button type="button" id="zh" aria-pressed="false">中文</button>
@@ -1360,6 +1360,7 @@ function updateClipDurationTip() {
 
 function localize() {
   updateClipDurationTip();
+  $("home-link").href = "https://thechrisxc.com/?lang=" + (lang === "zh" ? "zh-Hant" : "en");
   document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
   for (const el of document.querySelectorAll("[data-k]")) {
     const v = i18n[lang][el.dataset.k];

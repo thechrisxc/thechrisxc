@@ -347,7 +347,7 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:8px 16p
         </span>
         <span class="trend-arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="trend-card" href="https://thechrisxc.github.io/gta-trends-tutorial/" target="_blank" rel="noopener">
+      <a class="trend-card" id="trend-gta-link" href="https://thechrisxc.github.io/gta-trends-tutorial/" target="_blank" rel="noopener">
         <img class="trend-thumb" src="./cj-tutorial-cover.webp" alt="" width="320" height="495" loading="lazy" decoding="async">
         <span class="story-copy">
           <span class="trend-tag" data-i18n="trendTutorial">Tutorial</span>
@@ -357,7 +357,7 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:8px 16p
         </span>
         <span class="trend-arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="trend-card" id="trend-recap-link" href="https://thechrisxc.github.io/photos-in-motion/" target="_blank" rel="noopener">
+      <a class="trend-card" id="trend-recap-link" href="https://thechrisxc.github.io/photos-in-motion/?lang=en" target="_blank" rel="noopener">
         <svg class="trend-thumb" viewBox="0 0 320 495" width="320" height="495" aria-hidden="true" focusable="false">
           <rect width="320" height="495" fill="var(--svg-bg)"/>
           <rect x="41" y="129" width="238" height="215" rx="17" fill="var(--svg-frame)" stroke="var(--svg-ink)" stroke-width="4"/>
@@ -508,6 +508,8 @@ function setLocale(next){
   document.querySelectorAll('[data-i18n-alt]').forEach(el=>el.alt=t[el.dataset.i18nAlt]);
   document.getElementById('trend-ccesta-link').href='https://ccesta.thechrisxc.com/?lang='+locale;
   document.getElementById('trend-yif-link').href='./year-in-frame.html?lang='+locale;
+  document.getElementById('trend-recap-link').href='https://thechrisxc.github.io/photos-in-motion/?lang='+locale;
+  document.getElementById('trend-gta-link').href='https://thechrisxc.github.io/gta-trends-tutorial/'+(locale==='zh-Hant'?'zh.html':'');
 
   const edition=editions[locale];
   const cover=document.getElementById('book-cover'), coverImg=document.getElementById('book-cover-img');

@@ -38,7 +38,13 @@ a.btn:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 </main>
 <script>
 try{
-  const s=localStorage.getItem('thechrisxc-language');
+  const q=new URLSearchParams(location.search).get('lang');
+  let stored;
+  try { stored=localStorage.getItem('thechrisxc-language'); } catch {}
+  const s=q==='en'?'en':['zh','zh-TW','zh-Hant'].includes(q)?'zh-Hant':stored;
+  const linkLang=s==='zh-Hant'||(!s&&/^zh\b/i.test(navigator.language||''))?'zh-Hant':'en';
+  document.getElementById('a').href='/?lang='+linkLang;
+
   const isZh=s==='zh-Hant'||(!s&&/^zh\b/i.test(navigator.language||''));
   if(isZh){
     document.documentElement.lang='zh-Hant';
