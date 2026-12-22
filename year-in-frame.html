@@ -670,7 +670,7 @@ footer a:hover{color:var(--gold)}
             <label class="pick pick-main" id="addVideosBtn">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
               <span data-k="add">Add videos</span>
-              <input id="clips" type="file" accept="video/*,.mov,.mp4,.webm,.m4v" multiple>
+              <input id="clips" aria-describedby="clip-duration-tip clipHelp" type="file" accept="video/*,.mov,.mp4,.webm,.m4v" multiple>
             </label>
             <label class="pick btn-ghost" id="addPhotosBtn">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
@@ -681,6 +681,7 @@ footer a:hover{color:var(--gold)}
           <p class="file-status" id="clipsState" role="status" hidden></p>
           <div id="grid" class="tile-grid"></div>
         </div>
+        <p class="helper" id="clip-duration-tip">Trim each video to match your export length (10 seconds by default). Shorter clips loop.</p>
         <p class="helper" id="clipHelp" data-k="clipHelp">Tap any thumbnail to crop, pick its start moment, or reorder. Numbers match the preview.</p>
       </section>
 
@@ -920,6 +921,7 @@ const i18n = {
     shuffle: "Shuffle",
     clear: "Clear",
     clearConfirm: "Clear all?",
+    clipDurationTip: n => `Trim each video to match your export length (${n} seconds). Shorter clips loop.`,
     clipHelp: "Tap any thumbnail to crop, pick its start moment, or reorder. Numbers match the preview.",
     style: "Title & look",
     title: "Centre title",
@@ -1013,6 +1015,7 @@ const i18n = {
     shuffle: "隨機排",
     clear: "清除",
     clearConfirm: "確定清除？",
+    clipDurationTip: n => `每支影片建議先剪到跟成片一樣長（目前 ${n} 秒）。比較短也可以，播完會從頭重播。`,
     clipHelp: "點任一縮圖即可裁切、選起始秒數或換位置；左上編號與預覽畫面對應。",
     style: "文字與風格",
     title: "中央文字",
@@ -1351,7 +1354,12 @@ function updateMainSubVisibility() {
   $("mainPan").value = String(bg.pan);
 }
 
+function updateClipDurationTip() {
+  $("clip-duration-tip").textContent = i18n[lang].clipDurationTip(duration);
+}
+
 function localize() {
+  updateClipDurationTip();
   document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
   for (const el of document.querySelectorAll("[data-k]")) {
     const v = i18n[lang][el.dataset.k];
@@ -2510,6 +2518,7 @@ bindSeg("durationSeg", b => {
   if (duration === next) return;
   const frac = pos / duration;
   duration = next;
+  updateClipDurationTip();
   invalidate(); pause();
   $("seek").max = String(duration);
   pos = Number((frac * duration).toFixed(2));
