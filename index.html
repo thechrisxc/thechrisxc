@@ -123,7 +123,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .free-note{flex-basis:100%;margin:0;color:var(--muted);font-size:.85rem;line-height:1.45}
 
 /* Klook resource tile */
-.resources{display:grid;grid-template-columns:1fr;gap:11px;margin-top:14px}
+.resources{display:grid;grid-template-columns:1fr;gap:11px;margin-top:24px}
 .tile-klook{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--line);border-radius:15px;overflow:hidden}
 .tile-klook:hover{border-color:var(--line-hover)}
 .klook-shop{display:flex;align-items:center;gap:13px;padding:14px 16px;text-decoration:none;min-width:0}
@@ -170,6 +170,7 @@ html[lang=zh-Hant] .klook-cta{display:none}
 
 /* Footer & Toast */
 footer{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:26px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap;color:var(--muted);font-size:.82rem}
+.footer-contact{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .footer-email{background:none;border:0;padding:4px 0;color:var(--muted);font-size:.82rem;text-decoration:underline;text-underline-offset:3px;text-decoration-color:transparent}
 .footer-email:hover{color:var(--accent);text-decoration-color:currentColor}
 .toast:not(:empty){position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--button);color:var(--button-text);border-radius:14px;padding:11px 16px;box-shadow:0 6px 22px rgba(0,0,0,.22);z-index:10;font-size:.92rem}
@@ -203,7 +204,7 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:8px 16p
   .actions{grid-column:1/-1;margin-top:2px;gap:8px 12px}
   .primary{padding-inline:17px;font-size:.92rem}
 
-  .resources{margin-top:11px}
+  .resources{margin-top:20px}
   .tile-klook{grid-template-columns:1fr;gap:0}
   .klook-shop{align-items:flex-start;padding:12px 14px;gap:11px}
   .klook-shop>svg{margin-top:2px}
@@ -268,56 +269,6 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:8px 16p
     </div>
   </section>
 
-  <!-- KLOOK -->
-  <nav class="resources" aria-label="More from Chris" data-i18n-label="resources">
-    <div class="tile-klook">
-      <a class="klook-shop" id="klook-shop" href="https://www.klook.com/kreatorshop/thechrisxc/?aid=146795&amp;utm_medium=affiliate-alwayson&amp;utm_source=non-network&amp;utm_campaign=146795" target="_blank" rel="sponsored noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4Z"/><path d="M14 7v2m0 2v2m0 2v2"/></svg>
-        <span class="klook-copy">
-          <strong data-i18n="klook">Klook Travel Shop</strong>
-          <small data-i18n="klookSub">Attraction tickets, day trips, concerts and stays</small>
-          <small class="klook-disclosure" data-i18n="affiliate">I may earn a commission through the Klook link.</small>
-        </span>
-        <span class="klook-cta" aria-hidden="true"><span class="klook-cta-text">Browse picks</span> ↗</span>
-      </a>
-      <div class="klook-code" id="klook-code" hidden>
-        <button type="button" class="code-btn" id="copy-code" data-i18n-label="codeCopy" aria-label="Copy Klook code THECHRISXC">
-          <span data-i18n="codeLabel">Discount code</span><code>THECHRISXC</code>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M15 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- MEDIUM -->
-  <section class="editorial" aria-labelledby="medium-heading">
-    <header class="editorial-head">
-      <div>
-        <h2 id="medium-heading" data-i18n="medium">From Medium</h2>
-        <p data-i18n="mediumSub">Travel stories, practical tips and photography</p>
-      </div>
-      <a class="store" href="https://medium.com/@thechrisxc" target="_blank" rel="noopener" data-i18n="mediumAll">More articles on Medium</a>
-    </header>
-    <div class="stories">
-      <a class="story" data-story="transit" href="https://medium.com/travel-tips-real-experience/vienna-public-transit-tickets-explained-how-i-overpaid-on-my-trip-and-which-ticket-actually-saves-ad6d41d0f656" target="_blank" rel="noopener">
-        <img src="assets/medium-transit.webp" alt="" width="240" height="160" loading="lazy" decoding="async">
-        <span class="story-copy">
-          <strong data-i18n="transitTitle">Vienna Public Transit Tickets Explained: How I Overpaid on My Trip</strong>
-          <span data-i18n="transitDesc">What I paid, when a 7-day ticket makes sense, and how two tourist cards compare.</span>
-          <small data-i18n="readMedium">Read on Medium</small>
-        </span>
-      </a>
-      <a class="story" data-story="pass" href="https://medium.com/travel-tips-real-experience/is-the-vienna-pass-worth-it-how-i-decided-for-my-4-day-trip-and-a-prompt-to-check-yours-fa18c31fb329" target="_blank" rel="noopener">
-        <img src="assets/medium-pass.webp" alt="" width="240" height="160" loading="lazy" decoding="async">
-        <span class="story-copy">
-          <strong data-i18n="passTitle">Is the Vienna Pass Worth It? How I Decided for My 4-Day Trip</strong>
-          <span data-i18n="passDesc">How I compared the passes with individual tickets, plus a prompt to check your own itinerary.</span>
-          <small data-i18n="readMedium">Read on Medium</small>
-        </span>
-      </a>
-    </div>
-  </section>
-
   <!-- TREND STUDIO (2x2) -->
   <section class="editorial" id="trend-studio" aria-labelledby="trends-heading">
     <header class="editorial-head">
@@ -377,11 +328,64 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:8px 16p
       </a>
     </div>
   </section>
+
+  <!-- KLOOK -->
+  <nav class="resources" aria-label="More from Chris" data-i18n-label="resources">
+    <div class="tile-klook">
+      <a class="klook-shop" id="klook-shop" href="https://www.klook.com/kreatorshop/thechrisxc/?aid=146795&amp;utm_medium=affiliate-alwayson&amp;utm_source=non-network&amp;utm_campaign=146795" target="_blank" rel="sponsored noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4Z"/><path d="M14 7v2m0 2v2m0 2v2"/></svg>
+        <span class="klook-copy">
+          <strong data-i18n="klook">Klook Travel Shop</strong>
+          <small data-i18n="klookSub">Attraction tickets, day trips, concerts and stays</small>
+          <small class="klook-disclosure" data-i18n="affiliate">I may earn a commission through the Klook link.</small>
+        </span>
+        <span class="klook-cta" aria-hidden="true"><span class="klook-cta-text">Browse picks</span> ↗</span>
+      </a>
+      <div class="klook-code" id="klook-code" hidden>
+        <button type="button" class="code-btn" id="copy-code" data-i18n-label="codeCopy" aria-label="Copy Klook code THECHRISXC">
+          <span data-i18n="codeLabel">Discount code</span><code>THECHRISXC</code>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M15 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MEDIUM -->
+  <section class="editorial" aria-labelledby="medium-heading">
+    <header class="editorial-head">
+      <div>
+        <h2 id="medium-heading" data-i18n="medium">From Medium</h2>
+        <p data-i18n="mediumSub">Travel stories, practical tips and photography</p>
+      </div>
+      <a class="store" href="https://medium.com/@thechrisxc" target="_blank" rel="noopener" data-i18n="mediumAll">More articles on Medium</a>
+    </header>
+    <div class="stories">
+      <a class="story" data-story="transit" href="https://medium.com/travel-tips-real-experience/vienna-public-transit-tickets-explained-how-i-overpaid-on-my-trip-and-which-ticket-actually-saves-ad6d41d0f656" target="_blank" rel="noopener">
+        <img src="assets/medium-transit.webp" alt="" width="240" height="160" loading="lazy" decoding="async">
+        <span class="story-copy">
+          <strong data-i18n="transitTitle">Vienna Public Transit Tickets Explained: How I Overpaid on My Trip</strong>
+          <span data-i18n="transitDesc">What I paid, when a 7-day ticket makes sense, and how two tourist cards compare.</span>
+          <small data-i18n="readMedium">Read on Medium</small>
+        </span>
+      </a>
+      <a class="story" data-story="pass" href="https://medium.com/travel-tips-real-experience/is-the-vienna-pass-worth-it-how-i-decided-for-my-4-day-trip-and-a-prompt-to-check-yours-fa18c31fb329" target="_blank" rel="noopener">
+        <img src="assets/medium-pass.webp" alt="" width="240" height="160" loading="lazy" decoding="async">
+        <span class="story-copy">
+          <strong data-i18n="passTitle">Is the Vienna Pass Worth It? How I Decided for My 4-Day Trip</strong>
+          <span data-i18n="passDesc">How I compared the passes with individual tickets, plus a prompt to check your own itinerary.</span>
+          <small data-i18n="readMedium">Read on Medium</small>
+        </span>
+      </a>
+    </div>
+  </section>
 </main>
 
 <footer>
   <span>© 2026 @thechrisxc</span>
-  <button type="button" class="footer-email" data-copy-email data-i18n-label="emailCopy" aria-label="Copy email address">work@thechrisxc.com</button>
+  <span class="footer-contact">
+    <span data-i18n="collabHint">Collabs &amp; licensing:</span>
+    <button type="button" class="footer-email" data-copy-email data-i18n-label="emailCopy" aria-label="Copy email address">work@thechrisxc.com</button>
+  </span>
 </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -416,7 +420,7 @@ const translations={
     "trendGta":"GTA Trends Tutorial","trendGtaDesc":"Recreate the GTA look with your own photos and a copyable prompt.","trendGtaCta":"View tutorial",
     "trendRecap":"Photos in Motion","trendRecapDesc":"Turn your photos into a stop-motion video.","trendRecapCta":"Make a video",
     "socials":"Social links and settings","resources":"More from Chris",
-    "theme":"Toggle light or dark mode","emailCopy":"Copy email address",
+    "theme":"Toggle light or dark mode","emailCopy":"Copy email address","collabHint":"Collabs & licensing:",
     "codeCopy":"Copy Klook code THECHRISXC",
     "coverLink":"View A Few Days in Vienna on Gumroad","coverAlt":"Cover of A Few Days in Vienna",
     "copiedEmail":"Email copied: work@thechrisxc.com","copiedCode":"Code copied: THECHRISXC",
@@ -449,7 +453,7 @@ const translations={
     "trendGta":"GTA 短影音教學","trendGtaDesc":"用自己的照片和可複製的提示詞，做出 GTA 風格短片。","trendGtaCta":"看教學",
     "trendRecap":"照片變影片","trendRecapDesc":"把自己的照片做成一支定格影片。","trendRecapCta":"製作影片",
     "socials":"社群連結與設定","resources":"更多旅遊內容",
-    "theme":"切換淺色或深色模式","emailCopy":"複製信箱",
+    "theme":"切換淺色或深色模式","emailCopy":"複製信箱","collabHint":"合作與照片授權：",
     "codeCopy":"複製 Klook 優惠碼 THECHRISXC",
     "coverLink":"在 Gumroad 查看《在維也納的那幾天》繁中版","coverAlt":"《在維也納的那幾天》英文版封面",
     "copiedEmail":"已複製信箱：work@thechrisxc.com","copiedCode":"已複製優惠碼：THECHRISXC",
