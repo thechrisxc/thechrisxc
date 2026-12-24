@@ -163,6 +163,18 @@ html[lang=zh-Hant] .klook-cta{display:none}
 .trend-card{display:flex;align-items:flex-start;justify-content:space-between;gap:13px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--glass);text-decoration:none}
 .trend-thumb{display:block;width:clamp(78px,22vw,112px);height:auto;aspect-ratio:320/495;object-fit:cover;border-radius:9px;flex:none;border:1px solid rgba(132,97,45,.14)}
 .trend-thumb-dark{background:#151411}
+.trend-thumb--game{width:clamp(88px,24vw,116px);aspect-ratio:630/500}
+@media(max-width:740px){
+  #trend-studio .stories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #trend-studio .trend-card{position:relative;flex-direction:column;justify-content:flex-start;gap:10px;padding:11px;min-width:0}
+  #trend-studio .trend-thumb:not(.trend-thumb--game){width:clamp(54px,16vw,78px)}
+  #trend-studio .trend-thumb--game{width:min(calc(100% - 15px),116px)}
+  #trend-studio .trend-card .story-copy{min-width:0}
+  #trend-studio .trend-arrow{position:absolute;top:11px;right:10px}
+}
+@media(max-width:360px){
+  #trend-studio .trend-card{padding:9px}
+}
 .trend-card .story-copy{flex:1}
 .story-copy>.trend-tag{font-size:.73rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);line-height:1.2}
 .trend-arrow{color:var(--muted);flex:none;line-height:1;padding-top:2px}
@@ -274,7 +286,7 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:8px 16p
     <header class="editorial-head">
       <div>
         <h2 id="trends-heading" data-i18n="trendTitle">Trend Studio</h2>
-        <p data-i18n="trendSub">Tutorials &amp; free tools I made for my videos</p>
+        <p data-i18n="trendSub">Tutorials, free tools &amp; browser games</p>
       </div>
     </header>
     <div class="stories">
@@ -295,6 +307,26 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:8px 16p
           <strong data-i18n="trendGta">GTA Trends Tutorial</strong>
           <span data-i18n="trendGtaDesc">Recreate the GTA look with your own photos and a copyable prompt.</span>
           <span class="trend-cta" data-i18n="trendGtaCta">View tutorial</span>
+        </span>
+        <span class="trend-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="trend-card" id="trend-tidy-link" href="https://tidy.thechrisxc.com/" target="_blank" rel="noopener">
+        <img class="trend-thumb trend-thumb-dark trend-thumb--game" src="./sunday-tidy-cover.webp" alt="" width="630" height="500" loading="lazy" decoding="async">
+        <span class="story-copy">
+          <span class="trend-tag" data-i18n="trendGame">Browser Game</span>
+          <strong data-i18n="trendTidy">Sunday Tidy · Desk-Break Organizer</strong>
+          <span data-i18n="trendTidyDesc">Cozy browser ritual with tactile ASMR clicks, holiday &amp; race-weekend trays, and Boss Hide (B).</span>
+          <span class="trend-cta" data-i18n="trendPlayCta">Play free in browser</span>
+        </span>
+        <span class="trend-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="trend-card" id="trend-boxbox-link" href="https://thechrisxc.itch.io/box-box" target="_blank" rel="noopener">
+        <img class="trend-thumb trend-thumb-dark trend-thumb--game" src="./box-box-cover.webp" alt="" width="630" height="500" loading="lazy" decoding="async">
+        <span class="story-copy">
+          <span class="trend-tag" data-i18n="trendGame">Browser Game</span>
+          <strong data-i18n="trendBoxBox">BOX BOX · Sunday Grand Prix</strong>
+          <span data-i18n="trendBoxBoxDesc">3-minute Black &amp; Gold Grand Prix pit-wall strategy, Lights Out starts, 2.0s pit stops &amp; Boss Hide (B).</span>
+          <span class="trend-cta" data-i18n="trendPlayCta">Play free in browser</span>
         </span>
         <span class="trend-arrow" aria-hidden="true">↗</span>
       </a>
@@ -385,10 +417,16 @@ const translations={
     "transitDesc":"What I paid, when a 7-day ticket makes sense, and how two tourist cards compare.",
     "passTitle":"Is the Vienna Pass Worth It? How I Decided for My 4-Day Trip",
     "passDesc":"How I compared the passes with individual tickets, plus a prompt to check your own itinerary.",
-    "trendTitle":"Trend Studio","trendSub":"Tutorials & free tools I made for my videos",
+    "trendTitle":"Trend Studio","trendSub":"Tutorials, free tools & browser games",
     "trendTutorial":"Tutorial","trendTool":"Tool",
     "trendCcesta":"CCESTA · 3D Travel Map & Stickers","trendCcestaDesc":"Map flights, buses & trains into a 3D globe video or transparent flight sticker.","trendCcestaCta":"Map your year",
     "trendGta":"GTA Trends Tutorial","trendGtaDesc":"Recreate the GTA look with your own photos and a copyable prompt.","trendGtaCta":"View tutorial",
+    "trendGame":"Browser Game",
+    "trendTidy":"Sunday Tidy · Desk-Break Organizer",
+    "trendTidyDesc":"Cozy browser ritual with tactile ASMR clicks, holiday & race-weekend trays, and Boss Hide (B).",
+    "trendBoxBox":"BOX BOX · Sunday Grand Prix",
+    "trendBoxBoxDesc":"3-minute Black & Gold Grand Prix pit-wall strategy, Lights Out starts, 2.0s pit stops & Boss Hide (B).",
+    "trendPlayCta":"Play free in browser",
     "socials":"Social links and settings","resources":"More from Chris",
     "theme":"Toggle light or dark mode","emailCopy":"Copy email address","collabHint":"Collabs & licensing:",
     "codeCopy":"Copy Klook code THECHRISXC",
@@ -416,10 +454,16 @@ const translations={
     "transitDesc":"我那次是怎麼買貴的？比較單程票、7 日票和兩種旅客交通卡。",
     "passTitle":"維也納通票（Vienna PASS）划算嗎？我的 4 天行程實測分析",
     "passDesc":"用我的四天行程比較通票和單買門票，附上可以複製的 AI 提問。",
-    "trendTitle":"短影音工具箱","trendSub":"我為短影音做的教學與免費工具",
+    "trendTitle":"短影音工具箱","trendSub":"短影音教學、免費工具與網頁小遊戲",
     "trendTutorial":"教學","trendTool":"工具",
     "trendCcesta":"CCESTA／3D 旅遊地圖動畫與飛行貼紙","trendCcestaDesc":"把飛機、巴士與火車做成 3D 地球回顧影片，或透明飛行貼紙 PNG。","trendCcestaCta":"製作我的地圖",
     "trendGta":"GTA 短影音教學","trendGtaDesc":"用自己的照片和可複製的提示詞，做出 GTA 風格短片。","trendGtaCta":"看教學",
+    "trendGame":"網頁小遊戲",
+    "trendTidy":"Sunday Tidy／桌面收納療癒遊戲",
+    "trendTidyDesc":"無計時 ASMR 瀏覽器收納儀式，含聖誕與賽車週末托盤，按 B 秒切筆記本。",
+    "trendBoxBox":"BOX BOX／3 分鐘大獎賽策略遊戲",
+    "trendBoxBoxDesc":"紅燈熄滅起跑、雨戰換胎策略、2 秒手動換胎，含完整新手教學與按 B 老闆鍵。",
+    "trendPlayCta":"免費免下載開玩",
     "socials":"社群連結與設定","resources":"更多旅遊內容",
     "theme":"切換淺色或深色模式","emailCopy":"複製信箱","collabHint":"合作與照片授權：",
     "codeCopy":"複製 Klook 優惠碼 THECHRISXC",
