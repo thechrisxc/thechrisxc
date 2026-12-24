@@ -4,54 +4,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151411" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex">
 <title>Page not found | THECHRISXC</title>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>try{const t=localStorage.getItem('thechrisxc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<script>(()=>{try{const th=localStorage.getItem('thechrisxc-theme');if(th==='light'||th==='dark')document.documentElement.dataset.theme=th}catch{}})();</script>
 <style>
-:root{color-scheme:light dark;--paper:#f7f4ee;--card:#fffdf8;--ink:#22201f;--muted:#5c5750;--line:#ddd7cc;--accent:#84612d;--button:#22201f;--button-text:#fffdf8;--serif:"Libre Baskerville","Noto Serif TC","Songti TC",Georgia,serif;--sans:Lato,"Noto Sans TC","PingFang TC",system-ui,sans-serif}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#151411;--card:#1f1c17;--ink:#f7f2e8;--muted:#c4b9a7;--line:#3d3529;--accent:#efd5a0;--button:#efd5a0;--button-text:#1a150e}}
-:root[data-theme=dark]{color-scheme:dark;--paper:#151411;--card:#1f1c17;--ink:#f7f2e8;--muted:#c4b9a7;--line:#3d3529;--accent:#efd5a0;--button:#efd5a0;--button-text:#1a150e}
-@font-face{font-family:"Libre Baskerville";src:url("/assets/libre-baskerville.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Lato;src:url("/assets/lato.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:light dark;--paper:#f7f4ee;--card:#fffdf8;--ink:#22201f;--muted:#5c5750;--line:#dfd8cc;--accent:#84612d;--button:#22201f;--button-text:#fffdf8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#151411;--card:#1f1c17;--ink:#f7f2e8;--muted:#c4b9a7;--line:#3a3227;--accent:#efd5a0;--button:#efd5a0;--button-text:#1a150e}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#151411;--card:#1f1c17;--ink:#f7f2e8;--muted:#c4b9a7;--line:#3a3227;--accent:#efd5a0;--button:#efd5a0;--button-text:#1a150e}
 *{box-sizing:border-box}
-body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--sans)}
-main{max-width:460px;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:40px 28px}
-.kicker{margin:0 0 10px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-h1{margin:0;font:400 2rem/1.2 var(--serif)}
-p{margin:12px 0 0;color:var(--muted)}
-a.btn{display:inline-flex;align-items:center;justify-content:center;margin-top:24px;min-height:46px;padding:0 22px;border-radius:30px;background:var(--button);color:var(--button-text);text-decoration:none;font-weight:700}
-a.btn:hover{opacity:.88}
-a.btn:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+html{background:var(--paper)}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px 18px;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+main{max-width:480px;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 22px}
+.k{margin:0 0 10px;font-size:.78rem;letter-spacing:.14em;font-weight:700;color:var(--accent)}
+h1{margin:0;font:400 clamp(1.65rem,5vw,2rem)/1.2 Georgia,"Noto Serif TC",serif}
+p{margin:10px 0 0;color:var(--muted)}
+.acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;border-radius:24px;text-decoration:none;font-weight:700;font-size:.9rem}
+.p{background:var(--button);color:var(--button-text)}
+.s{border:1px solid var(--line);color:var(--ink)}
 </style>
 </head>
 <body>
 <main>
-  <p class="kicker">404 · THECHRISXC</p>
+  <p class="k">404 · THECHRISXC</p>
   <h1 id="h">Page not found</h1>
-  <p id="p">This page may have moved or no longer exists.</p>
-  <a class="btn" id="a" href="/">Back to home</a>
+  <p id="p">That page isn’t here anymore. Head back to explore guides, tools or mini games.</p>
+  <div class="acts">
+    <a class="p" id="a1" href="/">Home</a>
+    <a class="s" id="a2" href="/guides.html">Guides</a>
+    <a class="s" id="a3" href="/tools.html">Tools</a>
+    <a class="s" id="a4" href="/play.html">Play</a>
+  </div>
 </main>
 <script>
 try{
-  const q=new URLSearchParams(location.search).get('lang');
-  let stored;
-  try { stored=localStorage.getItem('thechrisxc-language'); } catch {}
-  const s=q==='en'?'en':['zh','zh-TW','zh-Hant'].includes(q)?'zh-Hant':stored;
-  const linkLang=s==='zh-Hant'||(!s&&/^zh\b/i.test(navigator.language||''))?'zh-Hant':'en';
-  document.getElementById('a').href='/?lang='+linkLang;
-
-  const isZh=s==='zh-Hant'||(!s&&/^zh\b/i.test(navigator.language||''));
-  if(isZh){
+  const q=new URLSearchParams(location.search).get('lang'),k='thechrisxc-language';
+  let s=q==='en'?'en':['zh','zh-TW','zh-Hant'].includes(q)?'zh-Hant':'';
+  if(s){try{localStorage.setItem(k,s)}catch{}}
+  else{try{s=localStorage.getItem(k)||''}catch{}}
+  const langs=navigator.languages?.length?navigator.languages:[navigator.language||''];
+  const zh=s==='zh-Hant'||(!s&&langs.some(l=>/^zh\b/i.test(l)&&!/hans|cn|sg/i.test(l)));
+  const L=zh?'zh-Hant':'en';
+  document.getElementById('a1').href='/?lang='+L;
+  document.getElementById('a2').href='/guides.html?lang='+L;
+  document.getElementById('a3').href='/tools.html?lang='+L;
+  document.getElementById('a4').href='/play.html?lang='+L;
+  if(zh){
     document.documentElement.lang='zh-Hant';
     document.title='找不到頁面｜THECHRISXC';
     document.getElementById('h').textContent='找不到這個頁面';
-    document.getElementById('p').textContent='連結可能已經移動或不存在了。';
-    document.getElementById('a').textContent='回到首頁';
+    document.getElementById('p').textContent='這個頁面已移除或不存在，回到首頁繼續逛逛旅遊指南、工具與小遊戲吧。';
+    document.getElementById('a1').textContent='首頁';
+    document.getElementById('a2').textContent='旅遊指南';
+    document.getElementById('a3').textContent='工具';
+    document.getElementById('a4').textContent='小遊戲';
   }
 }catch{}
 </script>

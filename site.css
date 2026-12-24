@@ -1,0 +1,338 @@
+@font-face{font-family:"Libre Baskerville";src:url("assets/libre-baskerville.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url("assets/lato.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url("assets/lato-bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  --paper:#f7f4ee;
+  --card:#fffdf8;
+  --card-soft:#f2ede3;
+  --ink:#22201f;
+  --muted:#5c5750;
+  --line:#dfd8cc;
+  --line-hover:#b9a480;
+  --glass:rgba(255,253,248,.82);
+  --hover:#efeae0;
+  --accent:#84612d;
+  --gold:#efd5a0;
+  --button:#22201f;
+  --button-text:#fffdf8;
+  --serif:"Libre Baskerville","Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
+  --sans:Lato,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --paper:#151411;--card:#1f1c17;--card-soft:#191713;--ink:#f7f2e8;--muted:#c4b9a7;
+    --line:#3a3227;--line-hover:#7c6745;--glass:rgba(31,28,23,.86);--hover:#29241d;
+    --accent:#efd5a0;--button:#efd5a0;--button-text:#1a150e;
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --paper:#151411;--card:#1f1c17;--card-soft:#191713;--ink:#f7f2e8;--muted:#c4b9a7;
+  --line:#3a3227;--line-hover:#7c6745;--glass:rgba(31,28,23,.86);--hover:#29241d;
+  --accent:#efd5a0;--button:#efd5a0;--button-text:#1a150e;
+}
+:root[data-theme=light]{color-scheme:light}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--paper)}
+html.i18n-pending .shell{opacity:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:not([disabled]){cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.shell{max-width:1000px;margin-inline:auto;padding:26px clamp(16px,4vw,44px) max(32px,env(safe-area-inset-bottom))}
+
+/* Unified Header */
+.profile{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.identity{display:flex;gap:13px;align-items:center;min-width:0;text-decoration:none}
+.avatar{width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:var(--card)}
+.name{font-family:var(--serif);font-size:1.15rem;font-weight:400;letter-spacing:.04em;margin:0}
+.tagline{margin:1px 0 0;color:var(--muted);font-size:.88rem;line-height:1.35}
+.socials{display:flex;align-items:center;gap:7px;flex:none;margin-left:auto}
+.icon-btn{display:grid;place-items:center;color:var(--ink);text-decoration:none;width:44px;height:44px;border-radius:50%;background:var(--glass);border:1px solid var(--line);padding:0}
+.icon-btn:hover{background:var(--hover);border-color:var(--line-hover)}
+.icon-btn svg{width:17px;height:17px;fill:currentColor}
+.icon-btn svg.stroke{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.language{flex:none;min-height:44px;min-width:58px;border:1px solid var(--line);border-radius:24px;background:var(--glass);font-size:.86rem;font-weight:700;padding:0 13px;white-space:nowrap}
+.language:hover{background:var(--hover);border-color:var(--line-hover)}
+
+/* Clean 4-Tab Pill Navigation */
+.site-nav{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px;margin:0 0 24px;
+  border:1px solid var(--line);border-radius:14px;background:var(--card);
+  max-width:100%;
+}
+.site-nav a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:6px 18px;border-radius:10px;
+  text-decoration:none;font-size:.92rem;font-weight:700;color:var(--muted);
+  white-space:nowrap;
+}
+.site-nav a:hover:not([aria-current=page]){background:var(--hover);color:var(--ink)}
+.site-nav a[aria-current=page]{background:var(--button);color:var(--button-text)}
+
+/* Page Hero Header (Subpages: Guides / Tools / Play) */
+.page-head{margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.page-head-copy{min-width:0;max-width:60ch}
+.kicker{margin:0 0 8px;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.page-head h1{margin:0;font:400 clamp(1.85rem,3.6vw,2.65rem)/1.12 var(--serif);letter-spacing:-.03em}
+:lang(zh-Hant) .page-head h1{letter-spacing:.015em;line-height:1.2}
+.page-head p.lead{margin:8px 0 0;color:var(--muted);font-size:.98rem;line-height:1.55}
+
+/* Home Hero (Featured Latest Book) */
+.hero{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(18px,4vw,40px);align-items:center;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:clamp(18px,3.2vw,34px)}
+.cover{display:block;min-width:0;border-radius:10px;overflow:hidden;background:#e6e1d7;line-height:0;box-shadow:0 14px 28px rgba(0,0,0,.11);border:1px solid rgba(132,97,45,.14)}
+.cover img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.hero h1{margin:0;font:400 clamp(1.9rem,3.6vw,2.8rem)/1.12 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+.hero h1 br{display:none}
+:lang(zh-Hant) .hero h1{line-height:1.2;letter-spacing:.015em}
+.subtitle{margin:10px 0 0;font:400 clamp(.96rem,1.5vw,1.1rem)/1.45 var(--serif)}
+.summary{color:var(--muted);margin:8px 0 0;max-width:46ch;text-wrap:pretty}
+:lang(zh-Hant) .summary{line-height:1.6}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 13px;margin-top:20px}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 20px;border-radius:30px;background:var(--button);color:var(--button-text);text-decoration:none;font-weight:700;font-size:.93rem;white-space:nowrap}
+.primary:hover{opacity:.88}
+.primary.outline{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:700}
+.primary.outline:hover{background:var(--hover);border-color:var(--line-hover);opacity:1}
+.store{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:.92rem;font-weight:700;color:var(--accent);text-decoration:none;white-space:nowrap}
+.store:hover{text-decoration:underline;text-underline-offset:4px}
+.free-note{flex-basis:100%;margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}
+
+/* Section Headers */
+.section{margin-top:34px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:4px 18px;flex-wrap:wrap;margin-bottom:14px}
+.section-head h2{margin:0;font:400 1.32rem/1.3 var(--serif)}
+.section-head p{margin:3px 0 0;font-size:.9rem;color:var(--muted)}
+.section-head .store{min-height:36px}
+
+/* Flagship CCESTA Spotlight Banner (Obsidian Gold Luxury Card) */
+.spotlight{
+  display:grid;grid-template-columns:minmax(118px,168px) minmax(0,1fr);gap:clamp(16px,3vw,30px);
+  align-items:center;padding:clamp(16px,2.8vw,26px);
+  border-radius:20px;border:1px solid #443929;
+  background:radial-gradient(ellipse at 92% 8%,rgba(239,213,160,.14),transparent 46%),#181612;
+  color:#fcf3e5;
+}
+.spotlight-cover{
+  display:block;border-radius:12px;overflow:hidden;border:1px solid rgba(239,213,160,.28);
+  box-shadow:0 12px 26px rgba(0,0,0,.42);background:#0b0c10;line-height:0;
+}
+.spotlight-cover img{display:block;width:100%;height:auto;aspect-ratio:320/495;object-fit:cover}
+.spotlight-copy{min-width:0}
+.spotlight-kicker{margin:0 0 6px;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#efd5a0}
+.spotlight h3{margin:0;font:400 clamp(1.3rem,2.4vw,1.72rem)/1.2 var(--serif);color:#fcf3e5}
+.spotlight p{margin:8px 0 0;color:#c8bba8;font-size:.94rem;line-height:1.55;max-width:52ch}
+.spotlight-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.spot-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:0 18px;border-radius:24px;text-decoration:none;
+  font-size:.88rem;font-weight:700;white-space:nowrap;
+}
+.spot-btn.gold{background:#efd5a0;color:#1d160d}
+.spot-btn.gold:hover{background:#f7e2b6}
+.spot-btn.ghost{border:1px solid #594b36;color:#fcf3e5;background:rgba(255,253,248,.04)}
+.spot-btn.ghost:hover{background:rgba(239,213,160,.12);border-color:#efd5a0}
+
+/* Uniform 2-up Landscape Game Cards (630x500 aspect) */
+.games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.game-card{
+  display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;
+  background:var(--card);overflow:hidden;text-decoration:none;
+}
+.game-card:hover{border-color:var(--line-hover);transform:translateY(-2px)}
+.game-media{position:relative;background:#151411;line-height:0;overflow:hidden;border-bottom:1px solid var(--line)}
+.game-media img{display:block;width:100%;height:auto;aspect-ratio:630/440;object-fit:cover}
+.game-body{display:flex;flex-direction:column;gap:6px;padding:15px 16px 16px;flex:1}
+.game-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.game-body strong{font:400 1.1rem/1.3 var(--serif)}
+.game-body p{margin:0;font-size:.89rem;line-height:1.48;color:var(--muted);flex:1}
+.card-cta{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:.85rem;font-weight:700;color:var(--accent)}
+.game-card:hover .card-cta{text-decoration:underline;text-underline-offset:3px}
+
+/* Tutorial Feature Card (Tools page) */
+.tool-row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.tutorial-card{
+  display:grid;grid-template-columns:minmax(84px,120px) minmax(0,1fr) auto;align-items:center;
+  gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;
+  background:var(--card);text-decoration:none;
+}
+.tutorial-card:hover{background:var(--hover);border-color:var(--line-hover)}
+.tutorial-card img{display:block;width:100%;height:auto;aspect-ratio:320/440;object-fit:cover;border-radius:9px;border:1px solid rgba(132,97,45,.15)}
+.tutorial-copy{display:grid;gap:4px;min-width:0}
+.tutorial-copy strong{font:400 1.08rem/1.3 var(--serif)}
+.tutorial-copy span.desc{font-size:.9rem;color:var(--muted);line-height:1.48}
+
+/* Guides Page: Free Starter Shelf + Filter Bar + Scalable 4:5 Bookshelf */
+.free-shelf{
+  display:grid;grid-template-columns:minmax(96px,124px) minmax(0,1fr) auto;align-items:center;
+  gap:16px 20px;padding:16px 20px;border:1px solid var(--line-hover);border-radius:18px;
+  background:var(--card);margin-bottom:26px;
+}
+.free-shelf-cover{border-radius:8px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.1);line-height:0;border:1px solid rgba(132,97,45,.15)}
+.free-shelf-cover img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.free-shelf-copy{min-width:0}
+.free-shelf-copy h2{margin:0;font:400 1.24rem/1.28 var(--serif)}
+.free-shelf-copy p{margin:5px 0 0;font-size:.9rem;color:var(--muted)}
+
+.filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filter-pill{
+  min-height:40px;padding:4px 15px;border-radius:999px;border:1px solid var(--line);
+  background:var(--glass);color:var(--muted);font-size:.86rem;font-weight:700;
+}
+.filter-pill:hover{border-color:var(--line-hover);color:var(--ink)}
+.filter-pill[aria-pressed=true]{background:var(--button);color:var(--button-text);border-color:var(--button)}
+
+.books-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.book-card{
+  display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;
+  background:var(--card);padding:14px;gap:12px;
+}
+.book-card.is-live:hover{border-color:var(--line-hover)}
+.book-card.is-wip{background:var(--card-soft)}
+.book-cover-wrap{display:block;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 12px 24px rgba(0,0,0,.11);border:1px solid rgba(132,97,45,.14);text-decoration:none}
+.book-cover-wrap img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Editorial Typographic Teaser Cover for Vol. 02 Bratislava (Slate Blue #355C73 + Gold #EFD5A0) */
+.book-cover-wip{
+  width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;
+  padding:22px 18px;text-align:center;color:#fffdf8;
+  background:
+    radial-gradient(circle at 80% 18%,rgba(239,213,160,.16),transparent 46%),
+    linear-gradient(160deg,#3d6882 0%,#2d4e63 58%,#233d4e 100%);
+}
+.wip-top{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#efd5a0;opacity:.92}
+.wip-mid{padding:12px 0;border-top:1px solid rgba(239,213,160,.34);border-bottom:1px solid rgba(239,213,160,.34)}
+.wip-mid span{display:block;font-family:var(--serif);font-size:1.18rem;line-height:1.28;color:#fffdf8;text-wrap:balance}
+.wip-mid small{display:block;margin-top:6px;font-size:.76rem;letter-spacing:.08em;color:rgba(255,253,248,.78)}
+.wip-bot{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#efd5a0}
+
+.book-badge-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vol-tag{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.status-chip{
+  font-size:.71rem;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);background:var(--paper);
+}
+.status-chip.live{border-color:rgba(132,97,45,.38);color:var(--accent)}
+.book-body{display:flex;flex-direction:column;gap:5px;flex:1}
+.book-body h3{margin:0;font:400 1.12rem/1.3 var(--serif)}
+.book-body p{margin:0;font-size:.87rem;line-height:1.5;color:var(--muted);flex:1}
+.book-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.book-btn{
+  display:inline-flex;align-items:center;justify-content:center;flex:1;min-width:110px;
+  min-height:42px;padding:6px 12px;border-radius:24px;text-decoration:none;
+  font-size:.84rem;font-weight:700;text-align:center;
+}
+.book-btn.solid{background:var(--button);color:var(--button-text)}
+.book-btn.solid:hover{opacity:.88}
+.book-btn.ghost{border:1px solid var(--line);color:var(--ink)}
+.book-btn.ghost:hover{background:var(--hover);border-color:var(--line-hover)}
+.book-wip-note{margin:6px 0 0;font-size:.82rem;color:var(--muted);font-style:italic}
+
+/* Medium Stories */
+.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.story{display:grid;grid-template-columns:minmax(72px,27%) minmax(0,1fr);align-items:start;gap:13px;padding:13px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none}
+.story:hover{background:var(--hover);border-color:var(--line-hover)}
+.story img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:9px;background:var(--hover)}
+.story-copy{display:grid;gap:5px;min-width:0}
+.story strong{font:400 1rem/1.35 var(--serif);overflow-wrap:anywhere;text-wrap:pretty}
+.story-copy>span{font-size:.88rem;line-height:1.44;color:var(--muted)}
+.story small{font-size:.82rem;font-weight:700;color:var(--accent);margin-top:2px}
+
+/* Klook Strip */
+.tile-klook{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:16px}
+.tile-klook:hover{border-color:var(--line-hover)}
+.klook-shop{display:flex;align-items:center;gap:13px;padding:14px 16px;text-decoration:none;min-width:0}
+.klook-shop:hover{background:var(--hover)}
+.klook-shop>svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.klook-copy{min-width:0;flex:1}
+.klook-copy strong{display:block;font-weight:700}
+.klook-copy small{display:block;margin-top:1px;color:var(--muted);font-size:.88rem}
+.klook-copy small.klook-disclosure{margin-top:3px;font-size:.77rem;line-height:1.35}
+.klook-cta{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:.86rem;font-weight:700;color:var(--accent);white-space:nowrap;padding-left:8px}
+html[lang=en] .tile-klook{grid-template-columns:1fr}
+html[lang=zh-Hant] .klook-cta{display:none}
+.klook-code{display:flex;align-items:center;padding-right:16px}
+.code-btn{display:inline-flex;gap:7px;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:4px 12px;font-size:.83rem;white-space:nowrap}
+.code-btn:hover{background:var(--hover);border-color:var(--line-hover)}
+.code-btn code{font-family:var(--sans);font-size:.85rem;font-weight:700;letter-spacing:.04em;color:var(--accent)}
+.code-btn svg{height:15px;width:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Subtle Collab Callout (Play page) */
+.collab-note{margin-top:24px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.collab-note strong{color:var(--ink)}
+
+/* Footer & Toast */
+footer{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap;color:var(--muted);font-size:.83rem}
+.footer-contact{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.footer-email{background:none;border:0;padding:4px 0;color:var(--ink);font-weight:700;font-size:.83rem;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-hover)}
+.footer-email:hover{color:var(--accent);text-decoration-color:currentColor}
+.toast:not(:empty){position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--button);color:var(--button-text);border-radius:14px;padding:11px 16px;box-shadow:0 6px 22px rgba(0,0,0,.22);z-index:20;font-size:.92rem;font-weight:700}
+.manual{max-width:100%;width:235px;border:1px solid currentColor;border-radius:5px;padding:4px 6px;background:transparent}
+
+@media(max-width:860px){
+  .books-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+@media(max-width:740px){
+  .stories,.games-grid{grid-template-columns:1fr}
+  .story{grid-template-columns:minmax(68px,24%) minmax(0,1fr);gap:11px;padding:12px}
+  .free-shelf{grid-template-columns:88px minmax(0,1fr);gap:14px;padding:14px}
+  .free-shelf .primary{grid-column:1/-1;width:100%}
+  .section{margin-top:26px}
+}
+@media(max-width:640px){
+  .shell{max-width:540px;padding-top:16px}
+  .profile{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 8px;margin-bottom:12px}
+  .identity{grid-row:1;grid-column:1}
+  .language{grid-row:1;grid-column:2}
+  .socials{grid-row:2;grid-column:1/-1;margin-left:0;gap:6px}
+  .avatar{width:46px;height:46px}
+  .name{font-size:1.06rem}
+  .tagline{font-size:.84rem}
+
+  /* 4-tab bar: crisp 1-row fit on all phones down to 360px */
+  .site-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;margin-bottom:18px;gap:3px;padding:3px}
+  .site-nav a{padding:6px 4px;font-size:clamp(.78rem,3.3vw,.88rem);min-height:44px}
+
+  .hero{grid-template-columns:minmax(0,.56fr) minmax(0,1.44fr);gap:14px;padding:14px;border-radius:18px}
+  .hero-copy{display:contents}
+  .intro{grid-column:2;min-width:0}
+  .kicker{margin-bottom:5px;font-size:.72rem;letter-spacing:.09em}
+  .hero h1{font-size:clamp(1.36rem,5.4vw,1.82rem);line-height:1.14}
+  .hero h1 br{display:inline}
+  .subtitle{margin-top:6px;font-size:.85rem}
+  .summary{margin-top:6px;font-size:.85rem}
+  .actions{grid-column:1/-1;margin-top:2px;gap:8px 10px}
+  .primary{padding-inline:16px;font-size:.9rem}
+
+  .spotlight{grid-template-columns:104px minmax(0,1fr);gap:14px;padding:15px}
+  .spotlight-copy{display:contents}
+  .spotlight-intro{grid-column:2;min-width:0}
+  .spotlight-actions{grid-column:1/-1;margin-top:4px}
+  .spot-btn{flex:1;padding:0 12px;font-size:.84rem}
+
+  .tutorial-card{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px}
+  .tutorial-card .trend-arrow{display:none}
+
+  .tile-klook{grid-template-columns:1fr;gap:0}
+  .klook-shop{align-items:flex-start;padding:12px 14px;gap:11px}
+  .klook-cta-text{display:none}
+  .klook-code{padding:0 14px 12px 47px}
+  .code-btn{width:100%;justify-content:center}
+}
+@media(max-width:440px){
+  .books-grid{grid-template-columns:1fr}
+  .book-cover-wrap{max-width:260px;margin-inline:auto;width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .icon-btn,.language,.site-nav a,.primary,.spot-btn,.game-card,.story,.tutorial-card,.book-card,.filter-pill,.code-btn{
+    transition:background-color .15s,border-color .15s,color .15s,opacity .15s,transform .18s ease
+  }
+}
