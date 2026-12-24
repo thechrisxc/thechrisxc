@@ -1,4 +1,4 @@
-import { BOOKS, REGIONS } from './books.js?v=3';
+import { BOOKS, REGIONS } from './books.js?v=4';
 
 const LANG_KEY = 'thechrisxc-language';
 const THEME_KEY = 'thechrisxc-theme';
@@ -15,35 +15,37 @@ const PAGE_TITLES = {
 const T = {
   en: {
     tagline: 'always somewhere, capturing something',
+    creatorIntro: 'Solo travel photography, city walking guides, free video tools and desk-break browser games.',
     navHome: 'Home', navGuides: 'Guides', navTools: 'Tools', navPlay: 'Play',
     navLabel: 'Site navigation', socials: 'Social links and settings',
-    theme: 'Toggle light or dark mode', emailCopy: 'Copy email address',
+    theme: 'Toggle light or dark mode', emailCopy: 'Copy email address work@thechrisxc.com',
     collabHint: 'Collabs & licensing:',
     copiedEmail: 'Email copied: work@thechrisxc.com',
     copiedCode: 'Code copied: THECHRISXC',
     manual: 'Copy this: ', emailField: 'Email address', codeField: 'Discount code',
+    closeNotice: 'Close',
     language: '切換為繁體中文',
 
     // Home Hero
     kicker: 'The City Diaries · Vol. 01',
-    plateMetaLeft: 'Edition 01 · Vienna',
-    plateMetaRight: 'EN & 繁中 PDF',
+    plateMetaLeft: 'Vol. 01 · Vienna',
+    plateMetaRight: 'EN & ZH-TW PDF',
     titleFirst: 'A Few Days', titleSecond: ' in Vienna',
     subtitle: 'A Photography & Walking Guide',
-    summary: 'Photo spots, three walkable routes and four real winter days in Vienna — written and photographed on foot.',
-    freeGuide: 'Download free guide',
+    summary: 'Golden-hour photo spots, three walks and four real winter days in Vienna, photographed and mapped on foot.',
+    freeGuide: 'Get free mini-guide',
     guide: 'View full guide',
     allGuides: 'All guides →',
-    freeGuideNote: 'One day in Vienna · English & Traditional Chinese PDFs',
-    nextVolNote: 'Vol. 02 Bratislava currently in final proofing',
+    freeGuideNote: 'One Day in Vienna · English & Traditional Chinese PDFs',
+    nextVolNote: 'Vol. 02 Bratislava · coming soon',
     coverLink: 'View A Few Days in Vienna on Gumroad',
     coverAlt: 'Cover of A Few Days in Vienna',
 
-    // CCESTA Darkroom Studio (Home & Tools)
-    toolSecTitle: 'CCESTA Studio', toolSecSub: 'Free browser tools for travel videos & flight overlays', allTools: 'All tools →',
-    ccestaKicker: 'CCESTA · FREE & PRIVATE',
+    // CCESTA Studio (Home & Tools)
+    toolSecTitle: 'CCESTA Studio', toolSecSub: 'Free browser tools for 3D globe videos & flight stickers', allTools: 'All tools →',
+    ccestaKicker: 'CCESTA · FREE & ON-DEVICE',
     ccestaTitle: '3D Globe Travel Video & Flight Stickers',
-    ccestaDesc: 'Turn flights, trains, buses and road trips into an animated 9:16 globe video or clean transparent flight sticker — rendered locally on your device, zero sign-up.',
+    ccestaDesc: 'Turn flights, trains, buses and road trips into an animated 9:16 globe video or a clean transparent flight sticker. Made on your device with no sign-up.',
     modeGlobeTitle: '3D Globe Travel Video',
     modeGlobeSub: 'Animated 9:16 flights, trains, buses & road trips',
     modeGlobeCta: 'Launch ↗',
@@ -55,89 +57,94 @@ const T = {
     modeSingleCta: 'Open ↗',
 
     // Games (Home & Play)
-    playSecTitle: 'Desk-Break Games', playSecSub: 'Free browser games · press B anytime for Boss Hide', allGames: 'All games →',
-    tidyKicker: '01 · Cozy ASMR · Boss Hide [B]',
-    boxboxKicker: '02 · 3-Min Grand Prix · Boss Hide [B]',
-    tidyTitle: 'Sunday Tidy · Desk-Break Organizer',
-    tidyDesc: 'A calm browser ritual with tactile ASMR clicks, seasonal & race-weekend trays, and instant Boss Hide.',
+    playSecTitle: 'Desk-Break Games', playSecSub: 'Free browser games · press B any time to switch to boss view', allGames: 'All games →',
+    tidyKicker: '01 · Cosy ASMR',
+    boxboxKicker: '02 · 3-Min Grand Prix',
+    tidyTitle: 'Sunday Tidy · Desk-Break Organiser',
+    tidyDesc: 'A calm, untimed browser game with tactile ASMR clicks, seasonal and race-weekend trays, and a quick boss key.',
     boxboxTitle: 'BOX BOX · Sunday Grand Prix',
-    boxboxDesc: '3-minute Black & Gold pit-wall strategy, Lights Out starts, 2.0s pit stops and instant Boss Hide.',
+    boxboxDesc: '3-minute Black & Gold pit-wall strategy with Lights Out starts, wet-weather tyre calls and 2.0s pit stops.',
     playCta: 'Play free in browser ↗',
 
     // Medium & Klook
-    medium: 'Field Notes on Medium', mediumSub: 'Practical transit breakdowns, real budgets and travel photography',
+    medium: 'Field Notes on Medium', mediumSub: 'Practical transport breakdowns, real budgets and travel photography',
     mediumAll: 'More on Medium ↗', readMedium: 'Read on Medium ↗',
     transitTitle: 'Vienna Public Transit Tickets Explained: How I Overpaid on My Trip',
     transitDesc: 'What I paid, when a 7-day ticket makes sense, and how two tourist cards compare.',
     passTitle: 'Is the Vienna Pass Worth It? How I Decided for My 4-Day Trip',
     passDesc: 'How I compared the passes with individual tickets, plus a prompt to check your own itinerary.',
-    klook: 'Klook Travel Shop', klookSub: 'Attraction tickets, day trips, concerts and stays',
+    klook: 'Klook Travel Shop', klookSub: 'Attraction tickets, day trips, concerts and stays I actually book',
     klookBrowse: 'Browse picks', codeLabel: 'Code', codeCopy: 'Copy Klook code THECHRISXC',
     affiliate: 'I may earn a commission through the Klook link.',
 
     // Guides Subpage
     guidesKicker: 'The City Diaries',
     guidesH1: 'Photography & Walking Guides',
-    guidesLead: 'Real itineraries, golden-hour vantage points and walkable city maps — published city by city.',
+    guidesLead: 'Real itineraries, golden-hour photo spots and walkable city maps, published city by city.',
     gumroadShop: 'Gumroad shop ↗',
-    freeShelfKicker: 'Free Starter Edition',
+    freeShelfKicker: 'Free Mini-Guide',
     freeShelfTitle: 'One Day in Vienna · Free Mini-Guide',
-    freeShelfDesc: 'Preview the layout and walking style free — includes both English and Traditional Chinese PDFs.',
+    freeShelfDesc: 'Try a full day’s route before you buy. Includes both English and Traditional Chinese PDFs.',
     freeShelfBtn: 'Download free PDF ↗',
+    freeCoverLink: 'Download One Day in Vienna free mini-guide',
+    freeCoverAlt: 'Cover of One Day in Vienna free mini-guide',
     shelfHeading: 'Collected Volumes', shelfSub: 'Filter by availability or region',
-    companionTitle: 'City Companion Reading', companionSub: 'Deep-dive Vienna transit & pass notes on Medium',
+    filterLabel: 'Filter guides',
+    companionTitle: 'City Companion Reading', companionSub: 'Deep-dive Vienna transport & pass notes on Medium',
+    travelPicksHeading: 'Travel Planning Picks', travelPicksSub: 'Tickets & day trips I actually use',
 
     // Tools Subpage
     toolsKicker: 'Creator Studio',
     toolsH1: 'Tools & Tutorials',
-    toolsLead: 'Free browser tools built for my own travel reels — no sign-up, nothing uploaded.',
+    toolsLead: 'Free browser tools built for my own travel reels. No sign-up, and your photos and routes stay on your device.',
     tutHeading: 'Short-Form Tutorials', tutSub: 'Step-by-step edits & copyable prompts',
     tutTag: 'Tutorial · Free Prompt',
     gtaTitle: 'GTA Trends Tutorial',
     gtaDesc: 'Recreate the GTA character-select look using your own travel photos and a ready-to-copy prompt.',
     gtaCta: 'Open tutorial ↗',
-    travelPicksHeading: 'Travel Planning Picks', travelPicksSub: 'Tickets & day trips I actually use',
 
     // Play Subpage
     playKicker: 'Mini Games',
-    playH1: 'Cozy & Pit-Wall Breaks',
-    playLead: 'Lightweight browser games designed for a 3-minute desk break — free, zero downloads, press B anytime for Boss Hide.',
+    playH1: 'Cosy & Pit-Wall Breaks',
+    playLead: 'Lightweight browser games built for a 3-minute desk break. Free, no downloads, press B any time for boss view.',
     playCollabLead: 'Brand or custom tray collabs:',
     playCollabDesc: 'Want a bespoke tray or interactive mini-game edition? Reach out at'
   },
   'zh-Hant': {
     tagline: '走到哪，拍到哪',
+    creatorIntro: '一個人旅行拍照，把走過的路做成城市指南、免費影片工具與網頁小遊戲。',
     navHome: '首頁', navGuides: '旅遊指南', navTools: '工具', navPlay: '小遊戲',
     navLabel: '網站分頁導覽', socials: '社群連結與設定',
-    theme: '切換淺色或深色模式', emailCopy: '複製信箱',
+    theme: '切換淺色或深色模式', emailCopy: '複製信箱 work@thechrisxc.com',
     collabHint: '合作與照片授權：',
     copiedEmail: '已複製信箱：work@thechrisxc.com',
     copiedCode: '已複製優惠碼：THECHRISXC',
     manual: '請複製這段文字：', emailField: '信箱', codeField: '優惠碼',
+    closeNotice: '關閉',
     language: 'Switch to English',
 
     // Home Hero
     kicker: 'The City Diaries · 第 1 冊',
-    plateMetaLeft: '第 01 冊・維也納',
+    plateMetaLeft: '第 1 冊 · 維也納',
     plateMetaRight: '英文／繁中 PDF',
     titleFirst: '在維也納', titleSecond: '的那幾天',
     subtitle: '攝影與城市漫步指南',
-    summary: '四天雙腳實走的維也納：三條散步路線、黃金光線取景位與在地交通筆記。',
-    freeGuide: '免費試閱下載',
+    summary: '用雙腳走了四天的維也納：三條散步路線、黃金時刻拍攝點與在地交通筆記。',
+    freeGuide: '領取免費試閱版',
     guide: '看繁中完整版',
     allGuides: '瀏覽全部指南 →',
-    freeGuideNote: '維也納一日散步・內含英文與繁中 PDF',
-    nextVolNote: '第 2 冊布拉提斯拉瓦最後校對中',
+    freeGuideNote: '在維也納的一天 · 一次下載英文與繁中 PDF',
+    nextVolNote: '第 2 冊布拉提斯拉瓦 · 即將上架',
     coverLink: '在 Gumroad 查看《在維也納的那幾天》繁中版',
     coverAlt: '《在維也納的那幾天》封面',
 
-    // CCESTA Darkroom Studio
-    toolSecTitle: 'CCESTA 創作者工具', toolSecSub: '免費旅遊地球影片與透明飛行貼紙製作', allTools: '全部工具 →',
+    // CCESTA Studio
+    toolSecTitle: 'CCESTA 創作者工具', toolSecSub: '免費製作 3D 地球旅行影片與透明飛行貼紙', allTools: '全部工具 →',
     ccestaKicker: 'CCESTA · 免費免登入',
     ccestaTitle: '3D 地球旅行影片與透明飛行貼紙',
-    ccestaDesc: '把飛機、火車、巴士與自駕路線做成 9:16 動態地球影片或透明飛行貼紙，全程在你的裝置本機產出、不上傳任何資料。',
+    ccestaDesc: '把飛機、火車、巴士與自駕路線做成 9:16 動態地球影片或透明飛行貼紙，全程在你的裝置上完成，照片與路線檔案不上傳。',
     modeGlobeTitle: '3D 地球旅行影片',
-    modeGlobeSub: '9:16 動態飛行、火車、巴士與自駕路線影片',
+    modeGlobeSub: '9:16 動態路線影片（飛機、火車、巴士、自駕）',
     modeGlobeCta: '開始製作 ↗',
     modeRecapTitle: '多段航班回顧貼紙',
     modeRecapSub: '年度多段航線透明 PNG，直接疊在限動與短影音',
@@ -147,13 +154,13 @@ const T = {
     modeSingleCta: '開啟 ↗',
 
     // Games
-    playSecTitle: '療癒網頁小遊戲', playSecSub: '免下載免費開玩・隨時按 B 秒切老闆鍵', allGames: '全部小遊戲 →',
-    tidyKicker: '01 · 療癒 ASMR · 老闆鍵 [B]',
-    boxboxKicker: '02 · 3 分鐘大獎賽 · 老闆鍵 [B]',
-    tidyTitle: 'Sunday Tidy／桌面收納療癒遊戲',
-    tidyDesc: '無計時 ASMR 瀏覽器收納儀式，內含節慶與賽車週末托盤，按 B 瞬間切換筆記本。',
-    boxboxTitle: 'BOX BOX／3 分鐘大獎賽策略遊戲',
-    boxboxDesc: '黑金質感車隊指揮台：紅燈熄滅起跑、雨戰換胎策略、2 秒手動進站與按 B 老闆鍵。',
+    playSecTitle: '療癒網頁小遊戲', playSecSub: '免下載免費開玩 · 按 B 秒切老闆畫面', allGames: '全部小遊戲 →',
+    tidyKicker: '01 · 療癒 ASMR',
+    boxboxKicker: '02 · 3 分鐘大獎賽',
+    tidyTitle: 'Sunday Tidy · 桌面收納療癒遊戲',
+    tidyDesc: '沒有計時壓力的 ASMR 桌面收納小遊戲，內含節慶與賽事週末主題收納盤，按 B 秒切工作筆記畫面。',
+    boxboxTitle: 'BOX BOX · 3 分鐘大獎賽策略遊戲',
+    boxboxDesc: '黑金質感車隊指揮台：紅燈熄滅起跑、雨戰換胎策略、2 秒手動進站與一鍵切老闆畫面。',
     playCta: '免費免下載開玩 ↗',
 
     // Medium & Klook
@@ -162,51 +169,55 @@ const T = {
     transitTitle: '維也納市區交通票攻略：買貴親身經驗，告訴你怎麼買最划算',
     transitDesc: '我那次是怎麼買貴的？比較單程票、7 日票和兩種旅客交通卡。',
     passTitle: '維也納通票（Vienna PASS）划算嗎？我的 4 天行程實測分析',
-    passDesc: '用我的四天行程比較通票和單買門票，附上可以複製的 AI 提問。',
-    klook: 'Klook 旅遊選物店', klookSub: '門票、一日遊、音樂會、住宿',
+    passDesc: '用我的四天行程比較通票和單買門票，附上可複製的 AI 提示詞。',
+    klook: 'Klook 旅遊選物店', klookSub: '我自己常訂的門票、一日遊、音樂會與住宿',
     klookBrowse: '逛逛選物', codeLabel: '優惠碼', codeCopy: '複製 Klook 優惠碼 THECHRISXC',
     affiliate: '透過 Klook 連結預訂，我可能會收到分潤。',
 
     // Guides Subpage
     guidesKicker: 'The City Diaries',
     guidesH1: '城市攝影與散步指南書庫',
-    guidesLead: '親身實走路線、黃金光線取景位與散步地圖——隨著旅程持續出版更多城市。',
+    guidesLead: '親自走過的路線、黃金時刻拍攝點與散步地圖，隨著旅程陸續推出更多城市。',
     gumroadShop: '前往 Gumroad 商店 ↗',
-    freeShelfKicker: '免費入門試閱',
-    freeShelfTitle: '維也納一日散步・免費試閱版',
-    freeShelfDesc: '先免費體驗排版與路線風格，一份同時包含英文與繁體中文 PDF。',
+    freeShelfKicker: '免費試閱版',
+    freeShelfTitle: '在維也納的一天 · 免費試閱版',
+    freeShelfDesc: '先免費體驗排版與散步路線風格，一次下載就有英文與繁中兩版 PDF。',
     freeShelfBtn: '免費下載 PDF ↗',
+    freeCoverLink: '免費下載《在維也納的一天》試閱版',
+    freeCoverAlt: '《在維也納的一天》免費試閱版封面',
     shelfHeading: '全系列書架', shelfSub: '依上架狀態或地區瀏覽',
+    filterLabel: '篩選旅遊指南',
     companionTitle: '同城市深度攻略', companionSub: 'Medium 實測交通票與景點通票分析',
+    travelPicksHeading: '旅遊訂票資源', travelPicksSub: '我自己常訂的門票與一日遊',
 
     // Tools Subpage
     toolsKicker: '創作者工具箱',
     toolsH1: '免費工具與短影音教學',
-    toolsLead: '自己拍片做回顧時順手開發的瀏覽器小工具，完全免費、免登入、檔案不上傳。',
+    toolsLead: '自己拍片做回顧時順手開發的瀏覽器小工具，免費免登入，照片與路線檔案只在你的裝置上處理。',
     tutHeading: '短影音剪輯教學', tutSub: '可直接套用的步驟與提示詞',
-    tutTag: '短影音教學・附提示詞',
+    tutTag: '短影音教學 · 附提示詞',
     gtaTitle: 'GTA 風格短影音教學',
-    gtaDesc: '用自己的旅遊照片和可複製提示詞，快速做出 GTA 角色風格短片。',
+    gtaDesc: '用自己的旅遊照片和可複製的提示詞，快速做出 GTA 角色風格短片。',
     gtaCta: '看完整教學 ↗',
-    travelPicksHeading: '旅遊訂票資源', travelPicksSub: '整理常用的門票與一日遊選物',
 
     // Play Subpage
     playKicker: '網頁小遊戲館',
     playH1: '3 分鐘放空與賽道策略',
-    playLead: '打開瀏覽器就能玩的小品遊戲，免費免安裝、無廣告干擾，隨時按 B 啟動老闆鍵。',
+    playLead: '打開瀏覽器就能玩的小品遊戲，免費免安裝、無廣告干擾，按 B 隨時秒切老闆畫面。',
     playCollabLead: '品牌客製合作：',
-    playCollabDesc: '想為品牌打造專屬收納托盤或互動小遊戲？歡迎來信'
+    playCollabDesc: '想為品牌打造專屬收納盤或互動小遊戲？歡迎來信'
   }
 };
 
+// Clean brand shortlinks for Medium per brand spec
 const EDITIONS = {
   en: {
     viennaFull: 'https://shop.thechrisxc.com/l/vienna-guide',
     klook: 'https://www.klook.com/kreatorshop/thechrisxc/?aid=146795&utm_medium=affiliate-alwayson&utm_source=non-network&utm_campaign=146795',
     gta: 'https://thechrisxc.github.io/gta-trends-tutorial/',
     stories: {
-      transit: 'https://medium.com/travel-tips-real-experience/vienna-public-transit-tickets-explained-how-i-overpaid-on-my-trip-and-which-ticket-actually-saves-ad6d41d0f656',
-      pass: 'https://medium.com/travel-tips-real-experience/is-the-vienna-pass-worth-it-how-i-decided-for-my-4-day-trip-and-a-prompt-to-check-yours-fa18c31fb329'
+      transit: 'https://medium.com/p/ad6d41d0f656',
+      pass: 'https://medium.com/p/fa18c31fb329'
     }
   },
   'zh-Hant': {
@@ -214,8 +225,8 @@ const EDITIONS = {
     klook: 'https://www.klook.com/zh-TW/kreatorshop/thechrisxc/?aid=146795&utm_medium=affiliate-alwayson&utm_source=non-network&utm_campaign=146795',
     gta: 'https://thechrisxc.github.io/gta-trends-tutorial/zh.html',
     stories: {
-      transit: 'https://medium.com/travel-tips-real-experience/%E7%B6%AD%E4%B9%9F%E7%B4%8D%E5%B8%82%E5%8D%80%E4%BA%A4%E9%80%9A%E7%A5%A8%E6%94%BB%E7%95%A5-%E8%B2%B7%E8%B2%B4%E8%A6%AA%E8%BA%AB%E7%B6%93%E9%A9%97-%E5%91%8A%E8%A8%B4%E4%BD%A0%E6%80%8E%E9%BA%BC%E8%B2%B7%E6%9C%80%E5%88%92%E7%AE%97-7987de2e5d19',
-      pass: 'https://medium.com/travel-tips-real-experience/%E7%B6%AD%E4%B9%9F%E7%B4%8D%E5%B8%82%E5%8D%80%E4%BA%A4%E9%80%9A%E7%A5%A8-vienna-pass-%E5%88%92%E7%AE%97%E5%97%8E-%E6%88%91%E7%9A%84-4-%E5%A4%A9%E8%A1%8C%E7%A8%8B%E5%AF%A6%E6%B8%AC%E5%88%86%E6%9E%90-%E9%99%84%E5%8F%AF%E8%A4%87%E8%A3%BD-ai-%E7%AE%97%E7%A5%A8-prompt-12facbf03afb'
+      transit: 'https://medium.com/p/7987de2e5d19',
+      pass: 'https://medium.com/p/12facbf03afb'
     }
   }
 };
@@ -229,14 +240,21 @@ function readSavedLang() {
 function saveLang(v) {
   try { localStorage.setItem(LANG_KEY, v === 'zh-Hant' ? 'zh-Hant' : 'en'); } catch {}
 }
+function pickBrowserLang() {
+  const langs = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+  for (const l of langs) {
+    if (/^en\b/i.test(l)) return 'en';
+    if (/^zh\b/i.test(l)) return /hans|cn|sg/i.test(l) ? 'en' : 'zh-Hant';
+  }
+  return 'en';
+}
 function detectLocale() {
   const q = new URLSearchParams(location.search).get('lang');
   if (q === 'en') { saveLang('en'); return 'en'; }
   if (q === 'zh-Hant' || q === 'zh' || q === 'zh-TW') { saveLang('zh-Hant'); return 'zh-Hant'; }
   const saved = readSavedLang();
   if (saved) return saved;
-  const langs = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
-  return langs.some(l => /^zh\b/i.test(l) && !/hans|cn|sg/i.test(l)) ? 'zh-Hant' : 'en';
+  return pickBrowserLang();
 }
 function syncUrlLang(val) {
   try {
@@ -247,16 +265,26 @@ function syncUrlLang(val) {
     }
   } catch {}
 }
+function syncUrlTheme(val) {
+  try {
+    const u = new URL(location.href);
+    if (u.searchParams.has('theme') && u.searchParams.get('theme') !== val) {
+      u.searchParams.set('theme', val);
+      history.replaceState(null, '', u);
+    }
+  } catch {}
+}
 
 const pageId = document.body.dataset.page || 'home';
 let locale = detectLocale();
 let activeFilter = 'all';
 
-function renderBookshelf() {
+function renderBookshelf(restoreFocusKey = '') {
   const grid = document.getElementById('books-grid');
   const filterBar = document.getElementById('filter-bar');
   if (!grid || !filterBar) return;
 
+  filterBar.setAttribute('aria-label', T[locale].filterLabel);
   const regionSet = new Set(BOOKS.map(b => b.region));
   const filters = ['all', 'live', ...regionSet];
   filterBar.replaceChildren();
@@ -267,8 +295,11 @@ function renderBookshelf() {
     btn.dataset.filter = fk;
     btn.setAttribute('aria-pressed', String(fk === activeFilter));
     btn.textContent = REGIONS[locale][fk] || fk;
-    btn.onclick = () => { activeFilter = fk; renderBookshelf(); };
+    btn.onclick = () => { activeFilter = fk; renderBookshelf(fk); };
     filterBar.append(btn);
+  }
+  if (restoreFocusKey) {
+    filterBar.querySelector(`[data-filter="${restoreFocusKey}"]`)?.focus({ preventScroll: true });
   }
 
   const shown = BOOKS.filter(b => {
@@ -280,27 +311,27 @@ function renderBookshelf() {
   grid.replaceChildren();
   for (const b of shown) {
     const copy = b[locale];
+    const coverSrc = typeof b.cover === 'string' ? b.cover : (b.cover[locale] || b.cover.en);
     const card = document.createElement('article');
     card.className = 'book-card ' + (b.status === 'live' ? 'is-live' : 'is-wip');
 
-    const fitClass = b.coverFit === 'contain' ? ' fit-contain' : '';
     if (b.status === 'live') {
       const a = document.createElement('a');
-      a.className = 'book-plate' + fitClass;
+      a.className = 'book-plate';
       a.href = copy.fullUrl;
       a.target = '_blank'; a.rel = 'noopener';
       a.setAttribute('aria-label', copy.title);
       const im = document.createElement('img');
-      im.src = b.cover; im.alt = copy.title; im.width = 600; im.height = 750;
+      im.src = coverSrc; im.alt = copy.title; im.width = 800; im.height = 1000;
       im.decoding = 'async';
       a.append(im);
       card.append(a);
     } else {
-      // Show the real printed cover completely unobstructed; status sits cleanly in the meta row below
       const wrap = document.createElement('div');
-      wrap.className = 'book-plate' + fitClass;
+      wrap.className = 'book-plate';
       const im = document.createElement('img');
-      im.src = b.cover; im.alt = copy.title; im.width = 800; im.height = 1000;
+      im.src = coverSrc; im.alt = copy.title; im.width = 800; im.height = 1000;
+      im.loading = 'lazy'; im.decoding = 'async';
       wrap.append(im);
       card.append(wrap);
     }
@@ -311,7 +342,7 @@ function renderBookshelf() {
     row.className = 'book-meta-row';
     const vt = document.createElement('span');
     vt.className = 'vol-tag';
-    vt.textContent = locale === 'zh-Hant' ? `第 ${Number(b.vol)} 冊・${copy.city}` : `Vol. ${b.vol} · ${copy.city}`;
+    vt.textContent = locale === 'zh-Hant' ? `第 ${Number(b.vol)} 冊 · ${copy.city}` : `Vol. ${b.vol} · ${copy.city}`;
     const st = document.createElement('span');
     st.className = 'status-label' + (b.status === 'live' ? ' live' : '');
     st.textContent = copy.badge;
@@ -374,13 +405,12 @@ function applyLocale(next, fromClick = false) {
     const k = el.dataset.i18nAlt;
     if (t[k] !== undefined) el.alt = t[k];
   });
-
-  document.querySelectorAll('[data-internal-href]').forEach(a => {
-    const base = a.dataset.internalHref;
-    a.href = base + '?lang=' + locale;
+  document.querySelectorAll('[data-cover-en][data-cover-zh]').forEach(img => {
+    const nextSrc = locale === 'zh-Hant' ? img.dataset.coverZh : img.dataset.coverEn;
+    if (nextSrc && img.getAttribute('src') !== nextSrc) img.setAttribute('src', nextSrc);
   });
 
-  updateCcestaLinks();
+  updateNavLinks();
   document.querySelectorAll('[data-vienna-full]').forEach(a => { a.href = ed.viennaFull; });
   document.querySelectorAll('[data-gta-link]').forEach(a => { a.href = ed.gta; });
   document.querySelectorAll('[data-klook-shop]').forEach(a => { a.href = ed.klook; });
@@ -422,38 +452,67 @@ window.addEventListener('storage', e => { if (e.key === LANG_KEY) syncExternalLo
 
 const darkPref = window.matchMedia('(prefers-color-scheme: dark)');
 const themeBtn = document.getElementById('theme-toggle');
+function readSavedTheme() {
+  try {
+    const v = localStorage.getItem(THEME_KEY);
+    return (v === 'light' || v === 'dark') ? v : '';
+  } catch { return ''; }
+}
 function isDark() {
   return document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && darkPref.matches);
 }
-function updateCcestaLinks() {
+function updateThemeColorMeta() {
+  const dark = isDark();
+  const hex = dark ? '#12110e' : '#faf7f1';
+  let meta = document.querySelector('meta[name="theme-color"]:not([media])');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.append(meta);
+  }
+  meta.content = hex;
+}
+function updateNavLinks() {
+  const explicitTheme = document.documentElement.dataset.theme;
   const th = isDark() ? 'dark' : 'light';
+  document.querySelectorAll('[data-internal-href]').forEach(a => {
+    const base = a.dataset.internalHref;
+    a.href = base + '?lang=' + locale + (explicitTheme ? '&theme=' + explicitTheme : '');
+  });
   document.querySelectorAll('[data-ccesta-path]').forEach(a => {
     a.href = 'https://ccesta.thechrisxc.com/' + a.dataset.ccestaPath + '?lang=' + locale + '&theme=' + th;
   });
 }
-function syncTheme() {
-  try {
-    const tq = new URLSearchParams(location.search).get('theme');
-    if (tq === 'light' || tq === 'dark') {
-      document.documentElement.dataset.theme = tq;
-      localStorage.setItem(THEME_KEY, tq);
-    } else {
-      const saved = localStorage.getItem(THEME_KEY);
-      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-    }
-  } catch {}
+function applyTheme(val, fromClick = false) {
+  if (val === 'light' || val === 'dark') {
+    document.documentElement.dataset.theme = val;
+    try { localStorage.setItem(THEME_KEY, val); } catch {}
+    if (fromClick) syncUrlTheme(val);
+  }
   themeBtn?.setAttribute('aria-pressed', String(isDark()));
-  updateCcestaLinks();
+  updateThemeColorMeta();
+  updateNavLinks();
+}
+function initTheme() {
+  const tq = new URLSearchParams(location.search).get('theme');
+  if (tq === 'light' || tq === 'dark') applyTheme(tq, false);
+  else applyTheme(readSavedTheme(), false);
+}
+function syncStoredTheme() {
+  const saved = readSavedTheme();
+  if (saved && saved !== document.documentElement.dataset.theme) applyTheme(saved, false);
+  else {
+    themeBtn?.setAttribute('aria-pressed', String(isDark()));
+    updateThemeColorMeta();
+    updateNavLinks();
+  }
 }
 themeBtn?.addEventListener('click', () => {
-  const val = isDark() ? 'light' : 'dark';
-  document.documentElement.dataset.theme = val;
-  try { localStorage.setItem(THEME_KEY, val); } catch {}
-  syncTheme();
+  applyTheme(isDark() ? 'light' : 'dark', true);
 });
-darkPref.addEventListener?.('change', syncTheme);
-window.addEventListener('pageshow', syncTheme);
-window.addEventListener('storage', e => { if (e.key === THEME_KEY) syncTheme(); });
+darkPref.addEventListener?.('change', syncStoredTheme);
+window.addEventListener('pageshow', syncStoredTheme);
+window.addEventListener('storage', e => { if (e.key === THEME_KEY) syncStoredTheme(); });
 
 const toast = document.getElementById('toast');
 let toastTimer;
@@ -479,15 +538,23 @@ async function copyVal(ev, val, kind) {
   if (ok) { trigger.focus(); showToast(kind === 'email' ? t.copiedEmail : t.copiedCode); return; }
   if (!toast) return;
   clearTimeout(toastTimer);
-  toast.textContent = t.manual;
+  toast.replaceChildren();
+  const lbl = document.createElement('span');
+  lbl.textContent = t.manual;
   const inp = document.createElement('input');
   inp.value = val; inp.readOnly = true; inp.className = 'manual';
   inp.setAttribute('aria-label', kind === 'email' ? t.emailField : t.codeField);
-  toast.append(inp); inp.focus(); inp.select();
+  const cls = document.createElement('button');
+  cls.type = 'button'; cls.className = 'toast-close';
+  cls.setAttribute('aria-label', t.closeNotice);
+  cls.textContent = '×';
+  cls.onclick = () => { toast.replaceChildren(); trigger.focus(); };
+  toast.append(lbl, inp, cls);
+  inp.focus(); inp.select();
   inp.addEventListener('keydown', e => { if (e.key === 'Escape') { toast.replaceChildren(); trigger.focus(); } });
 }
 document.querySelectorAll('[data-copy-email]').forEach(b => b.addEventListener('click', e => copyVal(e, CONTACT_EMAIL, 'email')));
 document.getElementById('copy-code')?.addEventListener('click', e => copyVal(e, KLOOK_CODE, 'code'));
 
-syncTheme();
+initTheme();
 applyLocale(locale, false);
