@@ -11,20 +11,20 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <script>(()=>{try{const th=localStorage.getItem('thechrisxc-theme');if(th==='light'||th==='dark')document.documentElement.dataset.theme=th}catch{}})();</script>
 <style>
-:root{color-scheme:light dark;--paper:#f7f4ee;--card:#fffdf8;--ink:#22201f;--muted:#5c5750;--line:#dfd8cc;--accent:#84612d;--button:#22201f;--button-text:#fffdf8}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#151411;--card:#1f1c17;--ink:#f7f2e8;--muted:#c4b9a7;--line:#3a3227;--accent:#efd5a0;--button:#efd5a0;--button-text:#1a150e}}
-:root[data-theme=dark]{color-scheme:dark;--paper:#151411;--card:#1f1c17;--ink:#f7f2e8;--muted:#c4b9a7;--line:#3a3227;--accent:#efd5a0;--button:#efd5a0;--button-text:#1a150e}
+:root{color-scheme:light dark;--paper:#faf7f1;--surface:#fffdf8;--ink:#22201f;--muted:#625b52;--line:#e2dacb;--line-strong:#c4b394;--accent:#84612d;--button:#22201f;--button-text:#fffdf8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#12110e;--surface:#191714;--ink:#f6f1e7;--muted:#b5aa98;--line:rgba(239,213,160,.16);--line-strong:rgba(239,213,160,.42);--accent:#efd5a0;--button:#efd5a0;--button-text:#16130d}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#12110e;--surface:#191714;--ink:#f6f1e7;--muted:#b5aa98;--line:rgba(239,213,160,.16);--line-strong:rgba(239,213,160,.42);--accent:#efd5a0;--button:#efd5a0;--button-text:#16130d}
 *{box-sizing:border-box}
 html{background:var(--paper)}
-body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px 18px;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Noto Sans TC",sans-serif}
-main{max-width:480px;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 22px}
-.k{margin:0 0 10px;font-size:.78rem;letter-spacing:.14em;font-weight:700;color:var(--accent)}
-h1{margin:0;font:400 clamp(1.65rem,5vw,2rem)/1.2 Georgia,"Noto Serif TC",serif}
-p{margin:10px 0 0;color:var(--muted)}
-.acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;border-radius:24px;text-decoration:none;font-weight:700;font-size:.9rem}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px 18px;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:500px;width:100%;text-align:center;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);padding:38px 16px}
+.k{margin:0 0 12px;font-size:.74rem;letter-spacing:.18em;font-weight:700;color:var(--accent);text-transform:uppercase}
+h1{margin:0;font:400 clamp(1.7rem,5vw,2.2rem)/1.2 Georgia,"Noto Serif TC","PingFang TC",serif}
+p{margin:12px 0 0;color:var(--muted)}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:6px 18px;border-radius:2px;text-decoration:none;font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
 .p{background:var(--button);color:var(--button-text)}
-.s{border:1px solid var(--line);color:var(--ink)}
+.s{border:1px solid var(--line-strong);color:var(--ink)}
 </style>
 </head>
 <body>

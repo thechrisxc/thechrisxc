@@ -4,21 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151411" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110e" media="(prefers-color-scheme: dark)">
 <title>Chris C | Travel &amp; Photography</title>
 <meta name="description" content="City guides, travel stories, photography, free travel video tools and browser games by Chris C.">
-<script>(()=>{try{const th=localStorage.getItem('thechrisxc-theme');if(th==='light'||th==='dark')document.documentElement.dataset.theme=th;const q=new URLSearchParams(location.search).get('lang'),k='thechrisxc-language';let L=q==='en'?'en':['zh','zh-TW','zh-Hant'].includes(q)?'zh-Hant':'';if(L){try{localStorage.setItem(k,L)}catch{}}else{try{const s=localStorage.getItem(k);if(s==='en'||s==='zh-Hant')L=s}catch{}}if(!L){const a=navigator.languages?.length?navigator.languages:[navigator.language||''];L=a.some(x=>/^zh\b/i.test(x)&&!/hans|cn|sg/i.test(x))?'zh-Hant':'en'}document.documentElement.lang=L;if(L==='zh-Hant'){document.title='Chris C｜旅遊與攝影';document.documentElement.classList.add('i18n-pending');setTimeout(()=>document.documentElement.classList.remove('i18n-pending'),800)}}catch{}})();</script>
+<script>(()=>{try{const sp=new URLSearchParams(location.search),tq=sp.get('theme');if(tq==='light'||tq==='dark'){document.documentElement.dataset.theme=tq;try{localStorage.setItem('thechrisxc-theme',tq)}catch{}}else{const th=localStorage.getItem('thechrisxc-theme');if(th==='light'||th==='dark')document.documentElement.dataset.theme=th}const q=sp.get('lang'),k='thechrisxc-language';let L=q==='en'?'en':['zh','zh-TW','zh-Hant'].includes(q)?'zh-Hant':'';if(L){try{localStorage.setItem(k,L)}catch{}}else{try{const s=localStorage.getItem(k);if(s==='en'||s==='zh-Hant')L=s}catch{}}if(!L){const a=navigator.languages?.length?navigator.languages:[navigator.language||''];L=a.some(x=>/^zh\b/i.test(x)&&!/hans|cn|sg/i.test(x))?'zh-Hant':'en'}document.documentElement.lang=L;if(L==='zh-Hant'){document.title='Chris C｜旅遊與攝影';document.documentElement.classList.add('i18n-pending');setTimeout(()=>document.documentElement.classList.remove('i18n-pending'),800)}}catch{}})();</script>
 <link rel="canonical" href="https://thechrisxc.com/">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@1&family=Noto+Serif+TC:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@1&family=Noto+Serif+TC:wght@500;600&display=swap"></noscript>
 <link rel="preload" href="assets/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/lato.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/lato-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="books.js?v=1">
-<link rel="stylesheet" href="site.css?v=1">
-<script type="module" src="site.js?v=1"></script>
+<link rel="modulepreload" href="books.js?v=3">
+<link rel="stylesheet" href="site.css?v=3">
+<script type="module" src="site.js?v=3"></script>
 <meta property="og:title" content="Chris C | Travel &amp; Photography">
 <meta property="og:description" content="City guides, travel stories, photography, free travel video tools and browser games by Chris C.">
 <meta property="og:type" content="website">
@@ -39,133 +43,162 @@
 </head>
 <body data-page="home">
 <div class="shell">
-<header class="profile">
+<header class="masthead">
   <a class="identity" href="./" data-internal-href="./">
-    <img class="avatar" src="assets/chris.webp" width="52" height="52" alt="">
-    <div><p class="name">THECHRISXC</p><p class="tagline" data-i18n="tagline">always somewhere, capturing something</p></div>
+    <img class="avatar" src="assets/chris.webp" width="36" height="36" alt="">
+    <span class="brand-wordmark">THECHRISXC</span>
   </a>
-  <nav class="socials" aria-label="Social links and settings" data-i18n-label="socials">
-    <a class="icon-btn" href="https://instagram.com/thechrisxc" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
-    <a class="icon-btn" href="https://tiktok.com/@thechrisxc" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-    <a class="icon-btn" href="https://youtube.com/@thechrisxc" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-    <button class="icon-btn" type="button" data-copy-email aria-label="Copy email address" data-i18n-label="emailCopy" title="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></button>
-    <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark mode" data-i18n-label="theme" aria-pressed="false" title="Toggle light or dark mode">
-      <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
-    </button>
+  <nav class="site-nav" aria-label="Site navigation" data-i18n-label="navLabel">
+    <a href="./" data-internal-href="./" aria-current="page" data-i18n="navHome">Home</a>
+    <a href="guides.html" data-internal-href="guides.html" data-i18n="navGuides">Guides</a>
+    <a href="tools.html" data-internal-href="tools.html" data-i18n="navTools">Tools</a>
+    <a href="play.html" data-internal-href="play.html" data-i18n="navPlay">Play</a>
   </nav>
-  <button class="language" type="button" id="language-toggle" lang="zh-Hant" aria-label="切換為繁體中文" title="切換為繁體中文">繁中</button>
+  <div class="masthead-right">
+    <nav class="socials" aria-label="Social links and settings" data-i18n-label="socials">
+      <a class="icon-btn" href="https://instagram.com/thechrisxc" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+      <a class="icon-btn" href="https://tiktok.com/@thechrisxc" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+      <a class="icon-btn" href="https://youtube.com/@thechrisxc" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      <button class="icon-btn" type="button" data-copy-email aria-label="Copy email address" data-i18n-label="emailCopy" title="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></button>
+      <span class="util-sep" aria-hidden="true"></span>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark mode" data-i18n-label="theme" aria-pressed="false" title="Toggle light or dark mode">
+        <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </nav>
+    <button class="language" type="button" id="language-toggle" lang="zh-Hant" aria-label="切換為繁體中文" title="切換為繁體中文">繁中</button>
+  </div>
 </header>
 
-<nav class="site-nav" aria-label="Site navigation" data-i18n-label="navLabel">
-  <a href="./" data-internal-href="./" aria-current="page" data-i18n="navHome">Home</a>
-  <a href="guides.html" data-internal-href="guides.html" data-i18n="navGuides">Guides</a>
-  <a href="tools.html" data-internal-href="tools.html" data-i18n="navTools">Tools</a>
-  <a href="play.html" data-internal-href="play.html" data-i18n="navPlay">Play</a>
-</nav>
-
 <main>
-  <!-- Featured Latest Volume -->
-  <section class="hero" aria-labelledby="book-title">
-    <a class="cover" data-vienna-full href="https://shop.thechrisxc.com/l/vienna-guide" target="_blank" rel="noopener" aria-label="View A Few Days in Vienna on Gumroad" data-i18n-label="coverLink">
-      <img src="assets/vienna-cover.webp" width="600" height="750" fetchpriority="high" alt="Cover of A Few Days in Vienna" data-i18n-alt="coverAlt">
-    </a>
-    <div class="hero-copy">
-      <div class="intro">
-        <p class="kicker" data-i18n="kicker">The City Diaries · Vol. 01</p>
-        <h1 id="book-title"><span data-i18n="titleFirst">A Few Days</span><br><span data-i18n="titleSecond"> in Vienna</span></h1>
-        <p class="subtitle" data-i18n="subtitle">A Photography &amp; Walking Guide</p>
-        <p class="summary" data-i18n="summary">Photo spots, walking routes and my four days in Vienna.</p>
+  <!-- Open-Canvas Monograph Cover Spread -->
+  <section class="hero-spread" aria-labelledby="book-title">
+    <div class="hero-visual">
+      <a class="book-plate fit-contain" data-vienna-full href="https://shop.thechrisxc.com/l/vienna-guide" target="_blank" rel="noopener" aria-label="View A Few Days in Vienna on Gumroad" data-i18n-label="coverLink">
+        <img src="assets/vienna-cover.webp" width="600" height="750" fetchpriority="high" alt="Cover of A Few Days in Vienna" data-i18n-alt="coverAlt">
+      </a>
+      <div class="hero-plate-caption">
+        <span data-i18n="plateMetaLeft">Edition 01 · Vienna</span>
+        <span data-i18n="plateMetaRight">EN &amp; 繁中 PDF</span>
       </div>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="kicker">The City Diaries · Vol. 01</p>
+      <h1 id="book-title"><span data-i18n="titleFirst">A Few Days</span><br><span data-i18n="titleSecond"> in Vienna</span></h1>
+      <p class="hero-deck" data-i18n="subtitle">A Photography &amp; Walking Guide</p>
+      <p class="hero-summary" data-i18n="summary">Photo spots, three walkable routes and four real winter days in Vienna — written and photographed on foot.</p>
       <div class="actions">
-        <a id="free-guide-link" class="primary" href="https://shop.thechrisxc.com/l/vienna-free-guide" target="_blank" rel="noopener" aria-describedby="free-guide-note" data-i18n="freeGuide">Download free guide</a>
-        <a class="primary outline" data-vienna-full href="https://shop.thechrisxc.com/l/vienna-guide" target="_blank" rel="noopener" data-i18n="guide">View full guide</a>
-        <a class="store" href="guides.html" data-internal-href="guides.html" data-i18n="allGuides">All guides →</a>
-        <p id="free-guide-note" class="free-note" data-i18n="freeGuideNote">One day in Vienna · English and Traditional Chinese PDFs</p>
+        <a id="free-guide-link" class="btn btn-solid" href="https://shop.thechrisxc.com/l/vienna-free-guide" target="_blank" rel="noopener" aria-describedby="free-guide-note" data-i18n="freeGuide">Download free guide</a>
+        <a class="btn btn-line" data-vienna-full href="https://shop.thechrisxc.com/l/vienna-guide" target="_blank" rel="noopener" data-i18n="guide">View full guide</a>
+        <a class="editorial-link" href="guides.html" data-internal-href="guides.html" data-i18n="allGuides">All guides →</a>
+      </div>
+      <div class="hero-meta">
+        <span id="free-guide-note"><i class="dot" aria-hidden="true"></i><span data-i18n="freeGuideNote">One day in Vienna · English &amp; Traditional Chinese PDFs</span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="nextVolNote">Vol. 02 Bratislava currently in final proofing</span></span>
       </div>
     </div>
   </section>
 
-  <!-- Flagship Tool Spotlight (CCESTA) -->
+  <!-- 01 · CCESTA Obsidian Studio Spread -->
   <section class="section" id="trend-studio" aria-labelledby="tool-sec-heading">
     <header class="section-head">
       <div>
-        <h2 id="tool-sec-heading" data-i18n="toolSecTitle">Featured Tool</h2>
-        <p data-i18n="toolSecSub">Free travel &amp; short-form video maker</p>
-      </div>
-      <a class="store" href="tools.html" data-internal-href="tools.html" data-i18n="allTools">All tools →</a>
-    </header>
-    <article class="spotlight">
-      <a class="spotlight-cover" data-ccesta-path="globe.html" href="https://ccesta.thechrisxc.com/globe.html?lang=en">
-        <img src="ccesta-2026-recap-cover.webp" width="320" height="495" alt="CCESTA 3D Globe Travel Video preview" loading="lazy" decoding="async">
-      </a>
-      <div class="spotlight-copy">
-        <div class="spotlight-intro">
-          <p class="spotlight-kicker" data-i18n="ccestaKicker">CCESTA · FREE &amp; NO SIGN-UP</p>
-          <h3 data-i18n="ccestaTitle">3D Globe Travel Video &amp; Flight Stickers</h3>
-          <p data-i18n="ccestaDesc">Turn your flights, trains, buses and road trips into an animated 9:16 globe video or transparent flight sticker — runs privately on your device.</p>
+        <div class="section-title-group">
+          <span class="sec-num" aria-hidden="true">01</span>
+          <h2 id="tool-sec-heading" data-i18n="toolSecTitle">CCESTA Studio</h2>
         </div>
-        <div class="spotlight-actions">
-          <a class="spot-btn gold" data-ccesta-path="globe.html" href="https://ccesta.thechrisxc.com/globe.html?lang=en" data-i18n="ccestaGlobeBtn">Make globe video ↗</a>
-          <a class="spot-btn ghost" data-ccesta-path="recap.html" href="https://ccesta.thechrisxc.com/recap.html?lang=en" data-i18n="ccestaRecapBtn">Flight recap sticker</a>
-          <a class="spot-btn ghost" data-ccesta-path="" href="https://ccesta.thechrisxc.com/?lang=en" data-i18n="ccestaSingleBtn">Single flight sticker</a>
+        <p data-i18n="toolSecSub">Free browser tools for travel videos &amp; flight overlays</p>
+      </div>
+      <a class="editorial-link" href="tools.html" data-internal-href="tools.html" data-i18n="allTools">All tools →</a>
+    </header>
+    <article class="ccesta-spread">
+      <a class="ccesta-phone" data-ccesta-path="globe.html" href="https://ccesta.thechrisxc.com/globe.html?lang=en">
+        <img class="cover-light" src="ccesta-2026-recap-linen.webp" width="320" height="495" alt="CCESTA 3D Globe Travel Video Editorial Linen preview">
+        <img class="cover-dark" src="ccesta-2026-recap-cover.webp" width="320" height="495" alt="CCESTA 3D Globe Travel Video Obsidian Gold preview">
+      </a>
+      <div class="ccesta-content">
+        <p class="ccesta-eyebrow" data-i18n="ccestaKicker">CCESTA · FREE &amp; PRIVATE</p>
+        <h3 class="ccesta-title" data-i18n="ccestaTitle">3D Globe Travel Video &amp; Flight Stickers</h3>
+        <p class="ccesta-desc" data-i18n="ccestaDesc">Turn flights, trains, buses and road trips into an animated 9:16 globe video or clean transparent flight sticker — rendered locally on your device, zero sign-up.</p>
+        <div class="ccesta-modes">
+          <a class="mode-row is-primary" data-ccesta-path="globe.html" href="https://ccesta.thechrisxc.com/globe.html?lang=en">
+            <span class="mode-num">01</span>
+            <span class="mode-text"><strong data-i18n="modeGlobeTitle">3D Globe Travel Video</strong><span data-i18n="modeGlobeSub">Animated 9:16 flights, trains, buses &amp; road trips</span></span>
+            <span class="mode-cta" data-i18n="modeGlobeCta">Launch ↗</span>
+          </a>
+          <a class="mode-row" data-ccesta-path="recap.html" href="https://ccesta.thechrisxc.com/recap.html?lang=en">
+            <span class="mode-num">02</span>
+            <span class="mode-text"><strong data-i18n="modeRecapTitle">Flight Recap Sticker</strong><span data-i18n="modeRecapSub">Full-year multi-leg transparent PNG overlay</span></span>
+            <span class="mode-cta" data-i18n="modeRecapCta">Open ↗</span>
+          </a>
+          <a class="mode-row" data-ccesta-path="" href="https://ccesta.thechrisxc.com/?lang=en">
+            <span class="mode-num">03</span>
+            <span class="mode-text"><strong data-i18n="modeSingleTitle">Single Flight Sticker</strong><span data-i18n="modeSingleSub">Minimal route tag for IG Stories &amp; Reels</span></span>
+            <span class="mode-cta" data-i18n="modeSingleCta">Open ↗</span>
+          </a>
         </div>
       </div>
     </article>
   </section>
 
-  <!-- Desk-Break Browser Games (Uniform 2-up Landscape Grid) -->
+  <!-- 02 · Frameless Gallery Plates for Mini Games -->
   <section class="section" aria-labelledby="play-sec-heading">
     <header class="section-head">
       <div>
-        <h2 id="play-sec-heading" data-i18n="playSecTitle">Desk-Break Games</h2>
-        <p data-i18n="playSecSub">Free browser games · press B for Boss Hide</p>
+        <div class="section-title-group">
+          <span class="sec-num" aria-hidden="true">02</span>
+          <h2 id="play-sec-heading" data-i18n="playSecTitle">Desk-Break Games</h2>
+        </div>
+        <p data-i18n="playSecSub">Free browser games · press B anytime for Boss Hide</p>
       </div>
-      <a class="store" href="play.html" data-internal-href="play.html" data-i18n="allGames">All games →</a>
+      <a class="editorial-link" href="play.html" data-internal-href="play.html" data-i18n="allGames">All games →</a>
     </header>
     <div class="games-grid">
-      <a class="game-card" href="https://tidy.thechrisxc.com/" target="_blank" rel="noopener">
+      <a class="game-plate" href="https://tidy.thechrisxc.com/" target="_blank" rel="noopener">
         <div class="game-media"><img src="sunday-tidy-cover.webp" width="630" height="500" alt="Sunday Tidy browser game" decoding="async"></div>
         <div class="game-body">
-          <span class="tag" data-i18n="gameBadge">Browser Game</span>
-          <strong data-i18n="tidyTitle">Sunday Tidy · Desk-Break Organizer</strong>
-          <p data-i18n="tidyDesc">Cozy browser ritual with tactile ASMR clicks, holiday &amp; race-weekend trays, and Boss Hide (B).</p>
-          <span class="card-cta" data-i18n="playCta">Play free in browser ↗</span>
+          <span class="game-kicker" data-i18n="tidyKicker">01 · Cozy ASMR · Boss Hide [B]</span>
+          <h3 class="game-title" data-i18n="tidyTitle">Sunday Tidy · Desk-Break Organizer</h3>
+          <p data-i18n="tidyDesc">A calm browser ritual with tactile ASMR clicks, seasonal &amp; race-weekend trays, and instant Boss Hide.</p>
+          <span class="plate-cta" data-i18n="playCta">Play free in browser ↗</span>
         </div>
       </a>
-      <a class="game-card" href="https://thechrisxc.itch.io/box-box" target="_blank" rel="noopener">
+      <a class="game-plate" href="https://thechrisxc.itch.io/box-box" target="_blank" rel="noopener">
         <div class="game-media"><img src="box-box-cover.webp" width="630" height="500" alt="BOX BOX Sunday Grand Prix browser game" decoding="async"></div>
         <div class="game-body">
-          <span class="tag" data-i18n="gameBadge">Browser Game</span>
-          <strong data-i18n="boxboxTitle">BOX BOX · Sunday Grand Prix</strong>
-          <p data-i18n="boxboxDesc">3-minute Black &amp; Gold pit-wall strategy, Lights Out starts, 2.0s pit stops &amp; Boss Hide (B).</p>
-          <span class="card-cta" data-i18n="playCta">Play free in browser ↗</span>
+          <span class="game-kicker" data-i18n="boxboxKicker">02 · 3-Min Grand Prix · Boss Hide [B]</span>
+          <h3 class="game-title" data-i18n="boxboxTitle">BOX BOX · Sunday Grand Prix</h3>
+          <p data-i18n="boxboxDesc">3-minute Black &amp; Gold pit-wall strategy, Lights Out starts, 2.0s pit stops and instant Boss Hide.</p>
+          <span class="plate-cta" data-i18n="playCta">Play free in browser ↗</span>
         </div>
       </a>
     </div>
   </section>
 
-  <!-- Travel Reading & Klook -->
+  <!-- 03 · Field Notes & Travel Picks -->
   <section class="section" aria-labelledby="medium-heading">
     <header class="section-head">
       <div>
-        <h2 id="medium-heading" data-i18n="medium">From Medium</h2>
-        <p data-i18n="mediumSub">Travel stories, practical tips and photography</p>
+        <div class="section-title-group">
+          <span class="sec-num" aria-hidden="true">03</span>
+          <h2 id="medium-heading" data-i18n="medium">Field Notes on Medium</h2>
+        </div>
+        <p data-i18n="mediumSub">Practical transit breakdowns, real budgets and travel photography</p>
       </div>
-      <a class="store" href="https://medium.com/@thechrisxc" target="_blank" rel="noopener" data-i18n="mediumAll">More on Medium ↗</a>
+      <a class="editorial-link" href="https://medium.com/@thechrisxc" target="_blank" rel="noopener" data-i18n="mediumAll">More on Medium ↗</a>
     </header>
     <div class="stories">
       <a class="story" data-story="transit" href="https://medium.com/travel-tips-real-experience/vienna-public-transit-tickets-explained-how-i-overpaid-on-my-trip-and-which-ticket-actually-saves-ad6d41d0f656" target="_blank" rel="noopener">
-        <img src="assets/medium-transit.webp" alt="" width="240" height="160" loading="lazy" decoding="async">
+        <img src="assets/medium-transit.webp" alt="" width="240" height="160" decoding="async">
         <span class="story-copy">
-          <strong data-i18n="transitTitle">Vienna Public Transit Tickets Explained: How I Overpaid on My Trip</strong>
+          <strong class="story-title" data-i18n="transitTitle">Vienna Public Transit Tickets Explained: How I Overpaid on My Trip</strong>
           <span data-i18n="transitDesc">What I paid, when a 7-day ticket makes sense, and how two tourist cards compare.</span>
           <small data-i18n="readMedium">Read on Medium ↗</small>
         </span>
       </a>
       <a class="story" data-story="pass" href="https://medium.com/travel-tips-real-experience/is-the-vienna-pass-worth-it-how-i-decided-for-my-4-day-trip-and-a-prompt-to-check-yours-fa18c31fb329" target="_blank" rel="noopener">
-        <img src="assets/medium-pass.webp" alt="" width="240" height="160" loading="lazy" decoding="async">
+        <img src="assets/medium-pass.webp" alt="" width="240" height="160" decoding="async">
         <span class="story-copy">
-          <strong data-i18n="passTitle">Is the Vienna Pass Worth It? How I Decided for My 4-Day Trip</strong>
+          <strong class="story-title" data-i18n="passTitle">Is the Vienna Pass Worth It? How I Decided for My 4-Day Trip</strong>
           <span data-i18n="passDesc">How I compared the passes with individual tickets, plus a prompt to check your own itinerary.</span>
           <small data-i18n="readMedium">Read on Medium ↗</small>
         </span>
@@ -184,7 +217,7 @@
       </a>
       <div class="klook-code" id="klook-code" hidden>
         <button type="button" class="code-btn" id="copy-code" data-i18n-label="codeCopy" aria-label="Copy Klook code THECHRISXC">
-          <span data-i18n="codeLabel">Discount code</span><code>THECHRISXC</code>
+          <span data-i18n="codeLabel">Code</span><code>THECHRISXC</code>
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M15 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>
         </button>
       </div>
@@ -193,7 +226,10 @@
 </main>
 
 <footer>
-  <span>© 2026 @thechrisxc</span>
+  <div class="footer-left">
+    <span>© 2026 @thechrisxc</span>
+    <span class="footer-tagline" data-i18n="tagline">always somewhere, capturing something</span>
+  </div>
   <span class="footer-contact">
     <span data-i18n="collabHint">Collabs &amp; licensing:</span>
     <button type="button" class="footer-email" data-copy-email data-i18n-label="emailCopy" aria-label="Copy email address">work@thechrisxc.com</button>
