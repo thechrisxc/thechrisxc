@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12110e" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex">
@@ -11,11 +12,12 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<script>(()=>{try{const tq=new URLSearchParams(location.search).get('theme');if(tq==='light'||tq==='dark'){document.documentElement.dataset.theme=tq;try{localStorage.setItem('thechrisxc-theme',tq)}catch{}}else{const th=localStorage.getItem('thechrisxc-theme');if(th==='light'||th==='dark')document.documentElement.dataset.theme=th}}catch{}})();</script>
+<script>(()=>{try{const sp=new URLSearchParams(location.search),bf=(()=>{try{const n=performance.getEntriesByType?.('navigation')?.[0];return n?n.type==='back_forward':performance.navigation?.type===2}catch{return false}})();let st='',sl='';try{st=localStorage.getItem('thechrisxc-theme')||''}catch{}try{sl=localStorage.getItem('thechrisxc-language')||''}catch{}const tq=sp.get('theme');let th=bf&&(st==='light'||st==='dark')?st:(tq==='light'||tq==='dark'?tq:(st==='light'||st==='dark'?st:''));if(th){document.documentElement.dataset.theme=th;if(!bf&&(tq==='light'||tq==='dark'))try{localStorage.setItem('thechrisxc-theme',th)}catch{}const m=document.createElement('meta');m.name='theme-color';m.content=th==='dark'?'#12110e':'#faf7f1';document.head.prepend(m)}const q=sp.get('lang');const ql=q==='en'?'en':['zh','zh-TW','zh-Hant'].includes(q)?'zh-Hant':'';const L=bf&&(sl==='en'||sl==='zh-Hant')?sl:(ql||(sl==='en'||sl==='zh-Hant'?sl:''));if(L&&!bf&&ql)try{localStorage.setItem('thechrisxc-language',L)}catch{}}catch{}})();</script>
 <style>
 :root{color-scheme:light dark;--paper:#faf7f1;--surface:#fffdf8;--ink:#22201f;--muted:#625b52;--line:#e2dacb;--line-strong:#c4b394;--accent:#84612d;--button:#22201f;--button-text:#fffdf8}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#12110e;--surface:#191714;--ink:#f6f1e7;--muted:#b5aa98;--line:rgba(239,213,160,.16);--line-strong:rgba(239,213,160,.42);--accent:#efd5a0;--button:#efd5a0;--button-text:#16130d}}
 :root[data-theme=dark]{color-scheme:dark;--paper:#12110e;--surface:#191714;--ink:#f6f1e7;--muted:#b5aa98;--line:rgba(239,213,160,.16);--line-strong:rgba(239,213,160,.42);--accent:#efd5a0;--button:#efd5a0;--button-text:#16130d}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box}
 html{background:var(--paper)}
 body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
@@ -43,34 +45,69 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </div>
 </main>
 <script>
-try{
-  const sp=new URLSearchParams(location.search),q=sp.get('lang'),k='thechrisxc-language';
-  let s=q==='en'?'en':['zh','zh-TW','zh-Hant'].includes(q)?'zh-Hant':'';
-  if(s){try{localStorage.setItem(k,s)}catch{}}
-  else{try{s=localStorage.getItem(k)||''}catch{}}
+(()=>{
+const canStore=(()=>{try{localStorage.setItem('__txc_404','1');localStorage.removeItem('__txc_404');return true}catch{return false}})();
+const sync=(fromEvent=false)=>{
+ try{
+  const sp=new URLSearchParams(location.search),tq=sp.get('theme'),q=sp.get('lang');
+  const bf=(()=>{try{const n=performance.getEntriesByType?.('navigation')?.[0];return n?n.type==='back_forward':performance.navigation?.type===2}catch{return false}})();
+  let st='',sl='';
+  try{st=localStorage.getItem('thechrisxc-theme')||''}catch{}
+  try{sl=localStorage.getItem('thechrisxc-language')||''}catch{}
+  const qth=tq==='light'||tq==='dark'?tq:'';
+  const ql=q==='en'?'en':['zh','zh-TW','zh-Hant'].includes(q)?'zh-Hant':'';
+  const th=(fromEvent||bf)?((st==='light'||st==='dark')?st:(canStore?'':qth)):(qth||((st==='light'||st==='dark')?st:''));
+  let storedTh=canStore;
+  if(th&&!fromEvent&&!bf&&qth){try{localStorage.setItem('thechrisxc-theme',th);storedTh=true}catch{storedTh=false}}
+  if(th){
+   document.documentElement.dataset.theme=th;
+   let m=document.querySelector('meta[name="theme-color"]:not([media])');
+   if(!m){m=document.createElement('meta');m.name='theme-color'}
+   if(m!==document.head.firstElementChild)document.head.prepend(m);
+   m.content=th==='dark'?'#12110e':'#faf7f1';
+  }else{
+   delete document.documentElement.dataset.theme;
+   document.querySelector('meta[name="theme-color"]:not([media])')?.remove();
+  }
+  let s=(fromEvent||bf)?((sl==='en'||sl==='zh-Hant')?sl:ql):(ql||((sl==='en'||sl==='zh-Hant')?sl:''));
+  let storedL=canStore;
+  if(s&&!fromEvent&&!bf&&ql){try{localStorage.setItem('thechrisxc-language',s);storedL=true}catch{storedL=false}}
   if(!s){
-    const langs=navigator.languages?.length?navigator.languages:[navigator.language||''];
-    s='en';
-    for(const l of langs){if(/^en\b/i.test(l)){s='en';break}if(/^zh\b/i.test(l)){s=/hans|cn|sg/i.test(l)?'en':'zh-Hant';break}}
+   const langs=navigator.languages?.length?navigator.languages:[navigator.language||''];
+   s='en';
+   for(const l of langs){if(/^en\b/i.test(l)){s='en';break}if(/^zh\b/i.test(l)){s=/hans|cn|sg/i.test(l)?'en':'zh-Hant';break}}
   }
   const zh=s==='zh-Hant',L=zh?'zh-Hant':'en';
-  const th=document.documentElement.dataset.theme;
-  const qs='?lang='+L+(th?'&theme='+th:'');
+  if(fromEvent||bf){
+   try{
+    const u=new URL(location.href);let ch=false;
+    if(u.searchParams.has('lang')&&u.searchParams.get('lang')!==L){u.searchParams.set('lang',L);ch=true}
+    if(u.searchParams.has('theme')){
+     if(!th){u.searchParams.delete('theme');ch=true}
+     else if(u.searchParams.get('theme')!==th){u.searchParams.set('theme',th);ch=true}
+    }
+    if(ch)history.replaceState(null,'',u);
+   }catch{}
+  }
+  const qs=(storedL&&storedTh)?'':('?lang='+L+(th?'&theme='+th:''));
   document.getElementById('a1').href='/'+qs;
   document.getElementById('a2').href='/guides.html'+qs;
   document.getElementById('a3').href='/tools.html'+qs;
   document.getElementById('a4').href='/play.html'+qs;
-  if(zh){
-    document.documentElement.lang='zh-Hant';
-    document.title='找不到頁面｜THECHRISXC';
-    document.getElementById('h').textContent='找不到這個頁面';
-    document.getElementById('p').textContent='這個頁面已移除或不存在，回到首頁繼續逛逛旅遊指南、工具與小遊戲吧。';
-    document.getElementById('a1').textContent='首頁';
-    document.getElementById('a2').textContent='旅遊指南';
-    document.getElementById('a3').textContent='工具';
-    document.getElementById('a4').textContent='小遊戲';
-  }
-}catch{}
+  document.documentElement.lang=L;
+  document.title=zh?'找不到頁面｜THECHRISXC':'Page not found | THECHRISXC';
+  document.getElementById('h').textContent=zh?'找不到這個頁面':'Page not found';
+  document.getElementById('p').textContent=zh?'這個頁面已移除或不存在，回到首頁繼續逛逛旅遊指南、工具與小遊戲吧。':'That page isn’t here any more. Head back to explore guides, tools or mini games.';
+  document.getElementById('a1').textContent=zh?'首頁':'Home';
+  document.getElementById('a2').textContent=zh?'旅遊指南':'Guides';
+  document.getElementById('a3').textContent=zh?'工具':'Tools';
+  document.getElementById('a4').textContent=zh?'小遊戲':'Play';
+ }catch{}
+};
+sync(false);
+window.addEventListener('pageshow',e=>{if(e.persisted&&canStore)sync(true)});
+window.addEventListener('storage',()=>{if(canStore)sync(true)});
+})();
 </script>
 </body>
 </html>

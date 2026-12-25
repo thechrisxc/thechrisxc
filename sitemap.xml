@@ -1,19 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://thechrisxc.com/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thechrisxc.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://thechrisxc.com/?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thechrisxc.com/"/>
+  </url>
+  <url>
+    <loc>https://thechrisxc.com/?lang=zh-Hant</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thechrisxc.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://thechrisxc.com/?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thechrisxc.com/"/>
   </url>
   <url>
     <loc>https://thechrisxc.com/guides.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thechrisxc.com/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://thechrisxc.com/guides.html?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thechrisxc.com/guides.html"/>
+  </url>
+  <url>
+    <loc>https://thechrisxc.com/guides.html?lang=zh-Hant</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thechrisxc.com/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://thechrisxc.com/guides.html?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thechrisxc.com/guides.html"/>
   </url>
   <url>
     <loc>https://thechrisxc.com/tools.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thechrisxc.com/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://thechrisxc.com/tools.html?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thechrisxc.com/tools.html"/>
+  </url>
+  <url>
+    <loc>https://thechrisxc.com/tools.html?lang=zh-Hant</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thechrisxc.com/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://thechrisxc.com/tools.html?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thechrisxc.com/tools.html"/>
   </url>
   <url>
     <loc>https://thechrisxc.com/play.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thechrisxc.com/play.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://thechrisxc.com/play.html?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thechrisxc.com/play.html"/>
+  </url>
+  <url>
+    <loc>https://thechrisxc.com/play.html?lang=zh-Hant</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thechrisxc.com/play.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://thechrisxc.com/play.html?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thechrisxc.com/play.html"/>
   </url>
 </urlset>

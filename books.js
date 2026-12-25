@@ -21,7 +21,7 @@ export const BOOKS = [
       freeCta: 'Free mini-guide'
     },
     'zh-Hant': {
-      city: '奧地利 · 維也納',
+      city: '維也納，奧地利',
       title: '在維也納的那幾天',
       subtitle: '攝影與城市漫步指南',
       summary: '三條散步路線、四天實走行程、黃金時刻拍攝點與在地交通攻略（繁中版共 54 頁）。',
@@ -50,12 +50,12 @@ export const BOOKS = [
       wipNote: 'Coming soon'
     },
     'zh-Hant': {
-      city: '斯洛伐克 · 布拉提斯拉瓦',
+      city: '布拉提斯拉瓦，斯洛伐克',
       title: '在布拉提斯拉瓦的那幾天',
       subtitle: '冬日散步與多瑙河光影',
       summary: '冬日雪霧城堡、舊城靜謐巷弄與多瑙河畔散步路線。',
       badge: '製作中',
-      wipNote: '校對完成後上架，敬請期待'
+      wipNote: '即將上架，敬請期待'
     }
   }
 ];
