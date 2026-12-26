@@ -10,7 +10,7 @@ const PAGE_DESCS = {
   home:   { en: 'City guides, travel stories, photography, free travel video tools and browser games by Chris C.', 'zh-Hant': 'Chris C 的城市攝影散步指南、旅行文章、免費 3D 地球影片工具與桌面網頁小遊戲。' },
   guides: { en: 'The City Diaries photography and walking guides by Chris C. Free mini-guide and full digital editions.', 'zh-Hant': 'The City Diaries 城市攝影與散步指南書庫：免費試閱版與完整數位指南。' },
   tools:  { en: 'Free travel video tools (CCESTA 3D globe map & flight stickers) and short-form editing tutorials by Chris C.', 'zh-Hant': '免費旅行影片工具（CCESTA 3D 地球地圖與飛行貼紙）與短影音剪輯教學。' },
-  play:   { en: 'Free browser desk-break games by Chris C: Sunday Tidy ASMR organiser and BOX BOX Sunday Grand Prix.', 'zh-Hant': '免費免下載的桌面網頁小遊戲：Sunday Tidy 療癒收納與 BOX BOX 3 分鐘大獎賽。' }
+  play:   { en: 'Free browser desk-break games by Chris C: Sunday Tidy ASMR organiser, BOX BOX Sunday Grand Prix and TKG Kyoto Egg Rice.', 'zh-Hant': '免費免下載的桌面網頁小遊戲：Sunday Tidy 療癒收納、BOX BOX 3 分鐘大獎賽與 TKG 黃金雞蛋拌飯食堂。' }
 };
 const CANONICAL_BASE = {
   home: 'https://thechrisxc.com/',
@@ -93,12 +93,16 @@ const T = {
     playSecTitle: 'Desk-Break Games', playSecSub: 'Free browser games · press B any time to switch to boss view', allGames: 'All games →',
     tidyKicker: '01 · Cosy ASMR',
     boxboxKicker: '02 · 3-Min Grand Prix',
-    tidyTitle: 'Sunday Tidy · Desk-Break Organiser',
+    tkgKicker: '03 · Kyoto Diner',
+    tidyTitle: 'Sunday Tidy · Desk Organiser',
     tidyDesc: 'A calm, untimed browser game with tactile ASMR clicks, seasonal and race-weekend trays, and a quick boss key.',
     boxboxTitle: 'BOX BOX · Sunday Grand Prix',
     boxboxDesc: '3-minute Black & Gold pit-wall strategy with Lights Out starts, wet-weather tyre calls and 2.0s pit stops.',
+    tkgTitle: 'TKG · Kyoto Egg Rice',
+    tkgDesc: 'Sunlit Kyoto farm-to-bowl diner: harvest rice, raise hens, run dine-in, drive-through and 18 helpers.',
     tidyAlt: 'Sunday Tidy browser game',
     boxboxAlt: 'BOX BOX Sunday Grand Prix browser game',
+    tkgAlt: 'TKG Kyoto Egg Rice browser game',
     gtaAlt: 'GTA Trends Tutorial preview',
     playCta: 'Play free in browser ↗',
 
@@ -142,10 +146,10 @@ const T = {
 
     // Play Subpage
     playKicker: 'Mini Games',
-    playH1: 'Cosy & Pit-Wall Breaks',
-    playLead: 'Lightweight browser games built for a 3-minute desk break. Free, no downloads, press B any time for boss view.',
-    playCollabLead: 'Brand or custom tray collabs:',
-    playCollabDesc: 'Want a bespoke tray or interactive mini-game edition?'
+    playH1: 'Cosy, Pit-Wall & Diner Breaks',
+    playLead: 'Lightweight browser games built for a quick desk break. Free, no downloads, press B any time for boss view.',
+    playCollabLead: 'Brand or custom game collabs:',
+    playCollabDesc: 'Want a bespoke tray, diner or interactive mini-game edition?'
   },
   'zh-Hant': {
     tagline: '走到哪，拍到哪',
@@ -202,12 +206,16 @@ const T = {
     playSecTitle: '桌面網頁小遊戲', playSecSub: '免下載免費開玩 · 按 B 秒切工作筆記畫面', allGames: '全部小遊戲 →',
     tidyKicker: '01 · 療癒 ASMR',
     boxboxKicker: '02 · 3 分鐘大獎賽',
-    tidyTitle: 'Sunday Tidy · 桌面收納療癒遊戲',
+    tkgKicker: '03 · 京都食堂',
+    tidyTitle: 'Sunday Tidy · 桌面收納',
     tidyDesc: '沒有計時壓力的 ASMR 桌面收納小遊戲，內含節慶與賽事週末主題收納盤，支援靜音放鬆遊玩。',
-    boxboxTitle: 'BOX BOX · 3 分鐘大獎賽策略遊戲',
+    boxboxTitle: 'BOX BOX · 大獎賽策略',
     boxboxDesc: '黑金質感車隊指揮台：紅燈熄滅起跑、雨戰換胎策略與 2 秒手動進站，隨時可一鍵靜音切換。',
+    tkgTitle: 'TKG · 黃金雞蛋拌飯食堂',
+    tkgDesc: '陽光京都稻田食堂：割稻養雞、顧內用、洗碗與得來速車道，聘請 18 位萌寵員工逐步擴建。',
     tidyAlt: 'Sunday Tidy 桌面收納網頁小遊戲預覽',
     boxboxAlt: 'BOX BOX 3 分鐘大獎賽網頁小遊戲預覽',
+    tkgAlt: 'TKG 黃金雞蛋拌飯食堂網頁小遊戲預覽',
     gtaAlt: 'GTA 風格短影音教學預覽',
     playCta: '免費免下載開玩 ↗',
 
@@ -251,10 +259,10 @@ const T = {
 
     // Play Subpage
     playKicker: '網頁小遊戲館',
-    playH1: '3 分鐘放空與賽道策略',
-    playLead: '打開瀏覽器就能玩的 3 分鐘小品遊戲，免費免安裝、無廣告干擾，隨時按 B 切換工作筆記畫面。',
+    playH1: '收納、賽道與京都食堂',
+    playLead: '打開瀏覽器就能偷閒玩幾分鐘的小品遊戲，免費免安裝、無廣告干擾，隨時按 B 切換工作筆記畫面。',
     playCollabLead: '品牌客製合作：',
-    playCollabDesc: '想為品牌打造專屬收納盤或互動小遊戲？歡迎來信洽談'
+    playCollabDesc: '想為品牌打造專屬遊戲或互動企劃？歡迎來信洽談'
   }
 };
 
