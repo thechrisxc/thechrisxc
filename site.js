@@ -59,15 +59,15 @@ const T = {
     subtitle: 'A Photography & Walking Guide',
     summary: 'Golden-hour photo spots, three walks and four real winter days in Vienna, photographed and mapped on foot.',
     freeGuide: 'Get free mini-guide',
-    guide: 'View full guide',
+    guide: 'Full guide · US$15',
     allGuides: 'All guides →',
     freeGuideNote: 'One Day in Vienna · English & Traditional Chinese PDFs',
     nextVolNote: 'Vol. 02 Bratislava · coming soon',
-    coverLink: 'View A Few Days in Vienna on Gumroad',
+    coverLink: 'Try the free One Day in Vienna mini-guide',
     coverAlt: 'Cover of A Few Days in Vienna',
     fbV1Tag: 'Vol. 01 · Vienna, Austria', fbV1Badge: 'Available · EN & ZH-TW',
     fbV1Title: 'A Few Days in Vienna', fbV1Desc: 'Three walks, four real winter days, golden-hour photo spots and local transport notes.',
-    fbV1Full: 'Full guide', fbV1Free: 'Free mini-guide',
+    fbV1Full: 'Full guide · US$15', fbV1Free: 'Free mini-guide',
     fbV2Tag: 'Vol. 02 · Bratislava, Slovakia', fbV2Badge: 'In Progress',
     fbV2Title: 'A Few Days in Bratislava', fbV2Desc: 'Snowy castle viewpoints, quiet Old Town lanes and winter Danube walks.',
     fbV2Wip: 'Coming soon',
@@ -185,15 +185,15 @@ const T = {
     subtitle: '攝影與城市漫步指南',
     summary: '用雙腳走了四天的維也納：三條散步路線、黃金時刻拍攝點與在地交通筆記。',
     freeGuide: '領取免費試閱版',
-    guide: '看繁中完整版',
+    guide: '繁中完整版 · US$15',
     allGuides: '瀏覽全部指南 →',
     freeGuideNote: '在維也納的一天 · 一次下載英文與繁中 PDF',
     nextVolNote: '第 2 冊布拉提斯拉瓦 · 即將上架',
-    coverLink: '在 Gumroad 查看《在維也納的那幾天》繁中版',
+    coverLink: '先免費領取《在維也納的一天》試閱指南',
     coverAlt: '《在維也納的那幾天》封面',
     fbV1Tag: '第 1 冊 · 維也納，奧地利', fbV1Badge: '已上架 · 英文／繁中',
-    fbV1Title: '在維也納的那幾天', fbV1Desc: '三條散步路線、四天實走行程、黃金時刻拍攝點與在地交通攻略（繁中版共 54 頁）。',
-    fbV1Full: '看繁中完整版', fbV1Free: '免費試閱版',
+    fbV1Title: '在維也納的那幾天', fbV1Desc: '三條散步路線、四天實走行程、黃金時刻拍攝點與在地交通攻略（50+ 頁）。',
+    fbV1Full: '繁中完整版 · US$15', fbV1Free: '免費試閱版',
     fbV2Tag: '第 2 冊 · 布拉提斯拉瓦，斯洛伐克', fbV2Badge: '製作中',
     fbV2Title: '在布拉提斯拉瓦的那幾天', fbV2Desc: '冬日雪霧城堡、舊城靜謐巷弄與多瑙河畔散步路線。',
     fbV2Wip: '即將上架，敬請期待',
@@ -376,7 +376,7 @@ let activeFilter = 'all';
 function ensureBooks() {
   if (BOOKS && REGIONS) return Promise.resolve(true);
   if (!booksLoading) {
-    booksLoading = import('./books.js?v=5').then(m => {
+    booksLoading = import('./books.js?v=6').then(m => {
       BOOKS = m.BOOKS; REGIONS = m.REGIONS;
       return true;
     }).catch(() => { booksLoading = null; return false; });
@@ -436,10 +436,10 @@ function renderBookshelf(restoreFocusKey = '') {
     if (b.status === 'live') {
       const a = document.createElement('a');
       a.className = 'book-plate';
-      a.href = copy.fullUrl;
+      a.href = copy.freeUrl || copy.fullUrl;
       a.target = '_blank'; a.rel = 'noopener';
       a.dataset.bookFocus = b.id + '-cover';
-      a.setAttribute('aria-label', copy.title);
+      a.setAttribute('aria-label', copy.coverLink || copy.title);
       const im = document.createElement('img');
       im.src = coverSrc; im.alt = copy.title; im.width = 800; im.height = 1000;
       im.decoding = 'async';

@@ -16,20 +16,22 @@ export const BOOKS = [
       summary: 'Three walks, four real winter days, golden-hour photo spots and local transport notes.',
       badge: 'Available · EN & ZH-TW',
       fullUrl: 'https://shop.thechrisxc.com/l/vienna-guide',
-      fullCta: 'Full guide',
-      freeUrl: 'https://shop.thechrisxc.com/l/vienna-free-guide',
-      freeCta: 'Free mini-guide'
+      fullCta: 'Full guide · US$15',
+      freeUrl: 'https://shop.thechrisxc.com/l/vienna-free-guide?price=0',
+      freeCta: 'Free mini-guide',
+      coverLink: 'Try the free One Day in Vienna mini-guide'
     },
     'zh-Hant': {
       city: '維也納，奧地利',
       title: '在維也納的那幾天',
       subtitle: '攝影與城市漫步指南',
-      summary: '三條散步路線、四天實走行程、黃金時刻拍攝點與在地交通攻略（繁中版共 54 頁）。',
+      summary: '三條散步路線、四天實走行程、黃金時刻拍攝點與在地交通攻略（50+ 頁）。',
       badge: '已上架 · 英文／繁中',
       fullUrl: 'https://shop.thechrisxc.com/l/vienna-guide-zh',
-      fullCta: '看繁中完整版',
-      freeUrl: 'https://shop.thechrisxc.com/l/vienna-free-guide',
-      freeCta: '免費試閱版'
+      fullCta: '繁中完整版 · US$15',
+      freeUrl: 'https://shop.thechrisxc.com/l/vienna-free-guide?price=0',
+      freeCta: '免費試閱版',
+      coverLink: '先免費領取《在維也納的一天》試閱指南'
     }
   },
   {
