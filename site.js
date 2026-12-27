@@ -137,6 +137,19 @@ const T = {
     toolsKicker: 'Creator Studio',
     toolsH1: 'Tools & Tutorials',
     toolsLead: 'Free browser tools built for my own travel reels. No sign-up, and your photos and routes stay on your device.',
+    anaTag: 'Anatomith · Interactive Lab',
+    anaTitle: '3D Body Science & Pigment Lab',
+    anaInlineSub: '64 natural Hair × Eye combinations decoded in 3D optics',
+    anaCta: 'Open lab ↗',
+    anaSecHeading: 'Anatomith · 3D Body Science',
+    anaSecSub: 'Zero-gore 3D science channel & interactive Hair × Eye genetics simulator',
+    anaKicker: 'ANATOMITH · ZERO-GORE 3D & LAB',
+    anaCardTitle: 'Hair × Eye 3D Pigment Lab & Season 1',
+    anaDesc: 'Blue eyes contain zero blue pigment—explore 64 natural Hair × Eye traits with Macro 3D pupil dilation, X-Ray light scatter and all 20 under-40s Season 1 episodes.',
+    anaBtnLab: 'Open Pigment Lab ↗',
+    anaBtnHub: 'Visit Anatomith Hub ↗',
+    anaLightAlt: 'Pigment Lab Light Paper preview',
+    anaDarkAlt: 'Pigment Lab Dark X-Ray preview',
     tutHeading: 'Short-Form Tutorials', tutSub: 'Step-by-step edits & copyable prompts',
     tutTag: 'Tutorial · Free Prompt',
     gtaTitle: 'GTA Trends Tutorial',
@@ -250,6 +263,19 @@ const T = {
     toolsKicker: '創作者工具箱',
     toolsH1: '免費工具與短影音教學',
     toolsLead: '自己拍片做回顧時順手開發的瀏覽器小工具，免費免登入，照片與路線檔案只在你的裝置上處理。',
+    anaTag: 'Anatomith · 互動科普',
+    anaTitle: '零血腥 3D 科普 × 基因調色盤',
+    anaInlineSub: '實測 64 種天然髮色 × 瞳色散射與光學機制',
+    anaCta: '開啟實驗室 ↗',
+    anaSecHeading: 'Anatomith · 零血腥 3D 科普',
+    anaSecSub: '3D 人體透視科學頻道與瀏覽器互動光學調色盤',
+    anaKicker: 'ANATOMITH · 免費互動科普',
+    anaCardTitle: '髮色 × 瞳色 3D 基因調色盤＆第一季',
+    anaDesc: '藍眼睛裡其實沒有藍色素！即時實測 64 種天然髮色與瞳色組合、切換 3D 瞳孔縮放與 X 光剖面，並瀏覽第一季全 20 集零血腥人體冷知識。',
+    anaBtnLab: '開啟基因調色盤 ↗',
+    anaBtnHub: '前往 Anatomith 主站 ↗',
+    anaLightAlt: 'Anatomith Pigment Lab 淺色紙感風格預覽',
+    anaDarkAlt: 'Anatomith Pigment Lab 深藍 X 光模式預覽',
     tutHeading: '短影音剪輯教學', tutSub: '可直接套用的步驟與提示詞',
     tutTag: '短影音教學 · 附提示詞',
     gtaTitle: 'GTA 風格短影音教學',
@@ -614,6 +640,10 @@ function updateNavLinks() {
   });
   document.querySelectorAll('[data-ccesta-path]').forEach(a => {
     a.href = 'https://ccesta.thechrisxc.com/' + a.dataset.ccestaPath + '?lang=' + locale + themeQs;
+  });
+  const anaTheme = explicitTheme || (isDark() ? 'dark' : 'light');
+  document.querySelectorAll('[data-anatomith-path]').forEach(a => {
+    a.href = 'https://anatomith.thechrisxc.com/' + a.dataset.anatomithPath + '?lang=' + locale + '&theme=' + anaTheme;
   });
 }
 function applyTheme(val, fromClick = false) {
