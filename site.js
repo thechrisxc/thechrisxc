@@ -10,13 +10,15 @@ const PAGE_DESCS = {
   home:   { en: 'City guides, travel stories, photography, free travel video tools and browser games by Chris C.', 'zh-Hant': 'Chris C 的城市攝影散步指南、旅行文章、免費 3D 地球影片工具與桌面網頁小遊戲。' },
   guides: { en: 'The City Diaries photography and walking guides by Chris C. Free mini-guide and full digital editions.', 'zh-Hant': 'The City Diaries 城市攝影與散步指南書庫：免費試閱版與完整數位指南。' },
   tools:  { en: 'Free travel video tools (CCESTA 3D globe map & flight stickers) and short-form editing tutorials by Chris C.', 'zh-Hant': '免費旅行影片工具（CCESTA 3D 地球地圖與飛行貼紙）與短影音剪輯教學。' },
-  play:   { en: 'Free browser desk-break games by Chris C: Sunday Tidy ASMR organiser, BOX BOX Sunday Grand Prix and TKG Kyoto Egg Rice.', 'zh-Hant': '免費免下載的桌面網頁小遊戲：Sunday Tidy 療癒收納、BOX BOX 3 分鐘大獎賽與 TKG 黃金雞蛋拌飯食堂。' }
+  play:   { en: 'Free browser desk-break games by Chris C: Sunday Tidy ASMR organiser, BOX BOX Sunday Grand Prix and TKG Kyoto Egg Rice.', 'zh-Hant': '免費免下載的桌面網頁小遊戲：Sunday Tidy 療癒收納、BOX BOX 3 分鐘大獎賽與 TKG 黃金雞蛋拌飯食堂。' },
+  sites:  { en: 'Companion projects and independent hubs by Chris C — including Anatomith 3D Body Science & Pigment Lab.', 'zh-Hant': 'Chris C 的獨立延伸網站與創作計畫：收錄 Anatomith 零血腥 3D 人體科學互動實驗室等獨立計畫。' }
 };
 const CANONICAL_BASE = {
   home: 'https://thechrisxc.com/',
   guides: 'https://thechrisxc.com/guides.html',
   tools: 'https://thechrisxc.com/tools.html',
-  play: 'https://thechrisxc.com/play.html'
+  play: 'https://thechrisxc.com/play.html',
+  sites: 'https://thechrisxc.com/sites.html'
 };
 function isBackForwardNav() {
   try {
@@ -34,14 +36,15 @@ const PAGE_TITLES = {
   home:   { en: 'Chris C | Travel & Photography',           'zh-Hant': 'Chris C｜旅遊與攝影' },
   guides: { en: 'The City Diaries · Guides | THECHRISXC',   'zh-Hant': '旅遊指南書庫 · The City Diaries｜THECHRISXC' },
   tools:  { en: 'Tools & Tutorials | THECHRISXC',           'zh-Hant': '工具與教學｜THECHRISXC' },
-  play:   { en: 'Mini Games | THECHRISXC',                  'zh-Hant': '網頁小遊戲｜THECHRISXC' }
+  play:   { en: 'Mini Games | THECHRISXC',                  'zh-Hant': '網頁小遊戲｜THECHRISXC' },
+  sites:  { en: 'Other Sites | THECHRISXC',                 'zh-Hant': '其他網站｜THECHRISXC' }
 };
 
 const T = {
   en: {
     tagline: 'always somewhere, capturing something',
     creatorIntro: 'Solo travel photography, city walking guides, free video tools and desk-break browser games.',
-    navHome: 'Home', navGuides: 'Guides', navTools: 'Tools', navPlay: 'Play',
+    navHome: 'Home', navGuides: 'Guides', navTools: 'Tools', navPlay: 'Play', navSites: 'Sites',
     navLabel: 'Site navigation', socials: 'Social links and settings', footerSocials: 'Social links',
     theme: 'Toggle light or dark mode', emailCopy: 'Copy email address work@thechrisxc.com',
     collabHint: 'Collabs & licensing:',
@@ -137,25 +140,27 @@ const T = {
     toolsKicker: 'Creator Studio',
     toolsH1: 'Tools & Tutorials',
     toolsLead: 'Free browser tools built for my own travel reels. No sign-up, and your photos and routes stay on your device.',
-    anaTag: 'Anatomith · Interactive Lab',
-    anaTitle: '3D Body Science & Pigment Lab',
-    anaInlineSub: '64 natural Hair × Eye combinations decoded in 3D optics',
-    anaCta: 'Open lab ↗',
-    anaSecHeading: 'Anatomith · 3D Body Science',
-    anaSecSub: 'Zero-gore 3D science channel & interactive Hair × Eye genetics simulator',
-    anaKicker: 'ANATOMITH · ZERO-GORE 3D & LAB',
-    anaCardTitle: 'Hair × Eye 3D Pigment Lab & Season 1',
-    anaDesc: 'Blue eyes contain zero blue pigment—explore 64 natural Hair × Eye traits with Macro 3D pupil dilation, X-Ray light scatter and all 20 under-40s Season 1 episodes.',
-    anaBtnLab: 'Open Pigment Lab ↗',
-    anaBtnHub: 'Visit Anatomith Hub ↗',
-    anaLightAlt: 'Pigment Lab Light Paper preview',
-    anaDarkAlt: 'Pigment Lab Dark X-Ray preview',
     tutHeading: 'Short-Form Tutorials', tutSub: 'Step-by-step edits & copyable prompts',
     tutTag: 'Tutorial · Free Prompt',
     gtaTitle: 'GTA Trends Tutorial',
     gtaInlineSub: 'Character-select reel edit with your travel photos',
     gtaDesc: 'Recreate the GTA character-select look using your own travel photos and a ready-to-copy prompt.',
     gtaCta: 'Open tutorial ↗',
+
+    // Sites Subpage
+    sitesKicker: 'Companion Websites',
+    sitesH1: 'Other Sites',
+    sitesLead: 'Independent sites and interactive projects by Chris C.',
+    anaSecHeading: 'Anatomith · 3D Body Science',
+    anaSecSub: 'Zero-gore 3D science channel & interactive Hair × Eye genetics simulator',
+    anaKicker: 'ANATOMITH · ZERO-GORE 3D & LAB',
+    anaCardTitle: 'Hair & Eye Pigment Lab',
+    anaDesc: 'Explore 64 hair and eye colour combinations and see how light scatters in the iris.',
+    anaBtnLab: 'Explore Pigment Lab',
+    anaBtnShorts: 'Watch Anatomith on YouTube',
+    anaBtnHub: 'Visit Anatomith',
+    anaLightAlt: 'Pigment Lab Light Paper preview',
+    anaDarkAlt: 'Pigment Lab Dark X-Ray preview',
 
     // Play Subpage
     playKicker: 'Mini Games',
@@ -167,7 +172,7 @@ const T = {
   'zh-Hant': {
     tagline: '走到哪，拍到哪',
     creatorIntro: '一個人旅行拍照，把走過的路做成城市指南、免費影片工具與網頁小遊戲。',
-    navHome: '首頁', navGuides: '旅遊指南', navTools: '工具', navPlay: '小遊戲',
+    navHome: '首頁', navGuides: '旅遊指南', navTools: '工具', navPlay: '小遊戲', navSites: '其他網站',
     navLabel: '網站分頁導覽', socials: '社群連結與設定', footerSocials: '社群連結',
     theme: '切換淺色或深色模式', emailCopy: '複製信箱 work@thechrisxc.com',
     collabHint: '合作與照片授權：',
@@ -263,25 +268,27 @@ const T = {
     toolsKicker: '創作者工具箱',
     toolsH1: '免費工具與短影音教學',
     toolsLead: '自己拍片做回顧時順手開發的瀏覽器小工具，免費免登入，照片與路線檔案只在你的裝置上處理。',
-    anaTag: 'Anatomith · 互動科普',
-    anaTitle: '零血腥 3D 科普 × 基因調色盤',
-    anaInlineSub: '實測 64 種天然髮色 × 瞳色散射與光學機制',
-    anaCta: '開啟實驗室 ↗',
-    anaSecHeading: 'Anatomith · 零血腥 3D 科普',
-    anaSecSub: '3D 人體透視科學頻道與瀏覽器互動光學調色盤',
-    anaKicker: 'ANATOMITH · 免費互動科普',
-    anaCardTitle: '髮色 × 瞳色 3D 基因調色盤＆第一季',
-    anaDesc: '藍眼睛裡其實沒有藍色素！即時實測 64 種天然髮色與瞳色組合、切換 3D 瞳孔縮放與 X 光剖面，並瀏覽第一季全 20 集零血腥人體冷知識。',
-    anaBtnLab: '開啟基因調色盤 ↗',
-    anaBtnHub: '前往 Anatomith 主站 ↗',
-    anaLightAlt: 'Anatomith Pigment Lab 淺色紙感風格預覽',
-    anaDarkAlt: 'Anatomith Pigment Lab 深藍 X 光模式預覽',
     tutHeading: '短影音剪輯教學', tutSub: '可直接套用的步驟與提示詞',
     tutTag: '短影音教學 · 附提示詞',
     gtaTitle: 'GTA 風格短影音教學',
     gtaInlineSub: '用自己的旅遊照片與可複製提示詞，快速做出 GTA 角色風格短片',
     gtaDesc: '用自己的旅遊照片和可複製的提示詞，快速做出 GTA 角色風格短片。',
     gtaCta: '看完整教學 ↗',
+
+    // Sites Subpage
+    sitesKicker: '獨立延伸網站',
+    sitesH1: '其他網站',
+    sitesLead: '我做的獨立網站與互動作品。',
+    anaSecHeading: 'Anatomith · 零血腥 3D 科普',
+    anaSecSub: '3D 人體透視科學頻道與瀏覽器互動光學調色盤',
+    anaKicker: 'ANATOMITH · 免費互動科普',
+    anaCardTitle: '髮色與瞳色實驗室',
+    anaDesc: '試看 64 種髮色與瞳色組合，觀察光線在虹膜中的散射。',
+    anaBtnLab: '開啟實驗室',
+    anaBtnShorts: '在 YouTube 觀看 Anatomith',
+    anaBtnHub: '前往 Anatomith 主站',
+    anaLightAlt: 'Anatomith Pigment Lab 淺色紙感風格預覽',
+    anaDarkAlt: 'Anatomith Pigment Lab 深藍 X 光模式預覽',
 
     // Play Subpage
     playKicker: '網頁小遊戲館',
@@ -774,3 +781,11 @@ document.getElementById('copy-code')?.addEventListener('click', e => copyVal(e, 
 
 initTheme();
 applyLocale(locale, false);
+
+// Keep old shared Tools anchors working after the Sites move.
+if (location.pathname.endsWith('/tools.html') && location.hash === '#anatomith') {
+  const moved = new URL('sites.html', location.href);
+  moved.search = location.search;
+  moved.hash = 'anatomith';
+  location.replace(moved.href);
+}

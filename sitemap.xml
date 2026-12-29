@@ -56,4 +56,18 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://thechrisxc.com/play.html?lang=zh-Hant"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thechrisxc.com/play.html"/>
   </url>
+  <url>
+    <loc>https://thechrisxc.com/sites.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thechrisxc.com/sites.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://thechrisxc.com/sites.html?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thechrisxc.com/sites.html"/>
+  </url>
+  <url>
+    <loc>https://thechrisxc.com/sites.html?lang=zh-Hant</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thechrisxc.com/sites.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://thechrisxc.com/sites.html?lang=zh-Hant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thechrisxc.com/sites.html"/>
+  </url>
 </urlset>
