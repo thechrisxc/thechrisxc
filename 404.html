@@ -42,7 +42,6 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     <a class="s" id="a2" href="/guides.html">Guides</a>
     <a class="s" id="a3" href="/tools.html">Tools</a>
     <a class="s" id="a4" href="/play.html">Play</a>
-    <a class="s" id="a5" href="/sites.html">Sites</a>
   </div>
 </main>
 <script>
@@ -95,7 +94,6 @@ const sync=(fromEvent=false)=>{
   document.getElementById('a2').href='/guides.html'+qs;
   document.getElementById('a3').href='/tools.html'+qs;
   document.getElementById('a4').href='/play.html'+qs;
-  document.getElementById('a5').href='/sites.html'+qs;
   document.documentElement.lang=L;
   document.title=zh?'找不到頁面｜THECHRISXC':'Page not found | THECHRISXC';
   document.getElementById('h').textContent=zh?'找不到這個頁面':'Page not found';
@@ -104,7 +102,6 @@ const sync=(fromEvent=false)=>{
   document.getElementById('a2').textContent=zh?'旅遊指南':'Guides';
   document.getElementById('a3').textContent=zh?'工具':'Tools';
   document.getElementById('a4').textContent=zh?'小遊戲':'Play';
-  document.getElementById('a5').textContent=zh?'其他網站':'Sites';
  }catch{}
 };
 sync(false);
