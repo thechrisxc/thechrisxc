@@ -284,7 +284,7 @@ const EDITIONS = {
   en: {
     viennaFull: 'https://shop.thechrisxc.com/l/vienna-guide',
     klook: 'https://www.klook.com/kreatorshop/thechrisxc/?aid=146795&utm_medium=affiliate-alwayson&utm_source=non-network&utm_campaign=146795',
-    gta: 'https://thechrisxc.github.io/gta-trends-tutorial/',
+    gta: 'https://gta.thechrisxc.com/',
     stories: {
       transit: 'https://medium.com/p/ad6d41d0f656',
       pass: 'https://medium.com/p/fa18c31fb329'
@@ -293,7 +293,7 @@ const EDITIONS = {
   'zh-Hant': {
     viennaFull: 'https://shop.thechrisxc.com/l/vienna-guide-zh',
     klook: 'https://www.klook.com/zh-TW/kreatorshop/thechrisxc/?aid=146795&utm_medium=affiliate-alwayson&utm_source=non-network&utm_campaign=146795',
-    gta: 'https://thechrisxc.github.io/gta-trends-tutorial/zh.html',
+    gta: 'https://gta.thechrisxc.com/zh.html',
     stories: {
       transit: 'https://medium.com/p/7987de2e5d19',
       pass: 'https://medium.com/p/12facbf03afb'
